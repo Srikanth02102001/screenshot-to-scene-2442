@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Wedding invitation structure
+- Keep invitation facts and copy in the central wedding data module, with reusable local art and CSS-token styling, so every section stays consistent without external media dependencies.

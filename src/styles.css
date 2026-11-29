@@ -37,6 +37,8 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+  --font-serif: var(--invitation-font);
+  --font-sans: var(--ui-font);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -62,6 +64,10 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-wedding-gold: var(--wedding-gold);
+  --color-wedding-light-gold: var(--wedding-light-gold);
+  --color-wedding-maroon: var(--wedding-maroon);
+  --color-wedding-ink: var(--wedding-ink);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -73,75 +79,83 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --radius: 0.2rem;
+  --wedding-ivory: oklch(0.984 0.014 93);
+  --wedding-cream: oklch(0.947 0.03 90);
+  --wedding-gold: oklch(0.63 0.102 78);
+  --wedding-light-gold: oklch(0.82 0.075 86);
+  --wedding-maroon: oklch(0.35 0.14 18);
+  --wedding-ink: oklch(0.24 0.02 42);
+  --invitation-font: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --ui-font: "Trebuchet MS", Arial, sans-serif;
+  --background: var(--wedding-ivory);
+  --foreground: var(--wedding-ink);
+  --card: oklch(0.993 0.009 93);
+  --card-foreground: var(--wedding-ink);
+  --popover: var(--wedding-ivory);
+  --popover-foreground: var(--wedding-ink);
+  --primary: var(--wedding-maroon);
+  --primary-foreground: var(--wedding-ivory);
+  --secondary: var(--wedding-cream);
+  --secondary-foreground: var(--wedding-ink);
+  --muted: var(--wedding-cream);
+  --muted-foreground: oklch(0.45 0.025 45);
+  --accent: var(--wedding-light-gold);
+  --accent-foreground: var(--wedding-ink);
+  --destructive: oklch(0.51 0.16 28);
+  --destructive-foreground: var(--wedding-ivory);
+  --border: color-mix(in oklab, var(--wedding-gold) 48%, var(--wedding-ivory));
+  --input: color-mix(in oklab, var(--wedding-gold) 35%, var(--wedding-ivory));
+  --ring: var(--wedding-gold);
+  --chart-1: var(--wedding-maroon);
+  --chart-2: oklch(0.59 0.09 166);
+  --chart-3: oklch(0.57 0.11 245);
+  --chart-4: var(--wedding-gold);
+  --chart-5: oklch(0.72 0.13 52);
+  --sidebar: var(--wedding-cream);
+  --sidebar-foreground: var(--wedding-ink);
+  --sidebar-primary: var(--wedding-maroon);
+  --sidebar-primary-foreground: var(--wedding-ivory);
+  --sidebar-accent: var(--wedding-light-gold);
+  --sidebar-accent-foreground: var(--wedding-ink);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--wedding-gold);
 }
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --background: oklch(0.22 0.025 42);
+  --foreground: var(--wedding-ivory);
+  --card: oklch(0.26 0.028 42);
+  --card-foreground: var(--wedding-ivory);
+  --popover: oklch(0.26 0.028 42);
+  --popover-foreground: var(--wedding-ivory);
+  --primary: var(--wedding-light-gold);
+  --primary-foreground: oklch(0.22 0.025 42);
+  --secondary: oklch(0.32 0.035 42);
+  --secondary-foreground: var(--wedding-ivory);
+  --muted: oklch(0.32 0.035 42);
+  --muted-foreground: oklch(0.76 0.035 88);
+  --accent: oklch(0.42 0.055 42);
+  --accent-foreground: var(--wedding-ivory);
+  --destructive: oklch(0.68 0.16 28);
+  --destructive-foreground: oklch(0.22 0.025 42);
+  --border: oklch(0.54 0.065 78 / 55%);
+  --input: oklch(0.54 0.065 78 / 55%);
+  --ring: var(--wedding-light-gold);
+  --chart-1: var(--wedding-light-gold);
+  --chart-2: oklch(0.72 0.1 166);
+  --chart-3: oklch(0.72 0.1 245);
+  --chart-4: var(--wedding-gold);
+  --chart-5: oklch(0.78 0.13 52);
+  --sidebar: oklch(0.26 0.028 42);
+  --sidebar-foreground: var(--wedding-ivory);
+  --sidebar-primary: var(--wedding-light-gold);
+  --sidebar-primary-foreground: oklch(0.22 0.025 42);
+  --sidebar-accent: oklch(0.42 0.055 42);
+  --sidebar-accent-foreground: var(--wedding-ivory);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--wedding-light-gold);
 }
 
 @layer base {
@@ -152,5 +166,992 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--invitation-font);
+  }
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background-image: radial-gradient(color-mix(in oklab, var(--wedding-gold) 13%, transparent) 0.7px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.welcome-screen {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--background);
+  color: var(--foreground);
+  text-align: center;
+}
+
+.welcome-screen::before {
+  position: absolute;
+  z-index: -1;
+  inset: 18px;
+  border: 1px solid color-mix(in oklab, var(--wedding-gold) 72%, transparent);
+  content: "";
+  animation: border-reveal 900ms ease-out both;
+}
+
+.welcome-frame {
+  position: absolute;
+  z-index: -1;
+  inset: 26px;
+  border: 1px solid color-mix(in oklab, var(--wedding-light-gold) 60%, transparent);
+  pointer-events: none;
+  animation: border-reveal 1000ms 100ms ease-out both;
+}
+
+.frame-corner {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  border-color: var(--wedding-gold);
+  border-style: solid;
+}
+
+.frame-corner--top-left {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.frame-corner--top-right {
+  top: -1px;
+  right: -1px;
+  border-width: 2px 2px 0 0;
+}
+
+.frame-corner--bottom-left {
+  bottom: -1px;
+  left: -1px;
+  border-width: 0 0 2px 2px;
+}
+
+.frame-corner--bottom-right {
+  right: -1px;
+  bottom: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+.welcome-skip {
+  position: absolute;
+  z-index: 6;
+  top: 34px;
+  right: 38px;
+  color: var(--foreground);
+  font-family: var(--ui-font);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+
+.welcome-content {
+  display: flex;
+  width: min(660px, calc(100% - 72px));
+  flex-direction: column;
+  align-items: center;
+  padding: 38px 0 30px;
+  animation: gentle-rise 800ms 160ms ease-out both;
+}
+
+.welcome-diya {
+  width: 54px;
+  height: 46px;
+  margin-bottom: 5px;
+  color: var(--wedding-maroon);
+  filter: drop-shadow(0 0 9px color-mix(in oklab, var(--wedding-gold) 42%, transparent));
+}
+
+.welcome-invocation,
+.welcome-auspicious,
+.welcome-invitation,
+.card-auspicious {
+  color: var(--primary);
+  font-family: var(--ui-font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.welcome-invocation {
+  margin: 0 0 2px;
+}
+
+.welcome-ganesha {
+  width: 132px;
+  height: 148px;
+  color: var(--foreground);
+  animation: gentle-rise 900ms 280ms ease-out both;
+}
+
+.art-gold {
+  color: var(--wedding-gold);
+}
+
+.welcome-auspicious {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin: 3px 0 8px;
+  color: var(--foreground);
+  font-size: 0.7rem;
+}
+
+.auspicious-separator {
+  margin: 0 7px;
+  color: var(--wedding-gold);
+}
+
+.welcome-blessing,
+.welcome-occasion {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.94rem;
+}
+
+.welcome-family {
+  margin: 8px 0 5px;
+  color: var(--primary);
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.welcome-invitation {
+  margin: 2px 0 4px;
+  font-size: 0.72rem;
+}
+
+.invitation-action {
+  min-height: 46px;
+  border: 1px solid var(--wedding-gold);
+  border-radius: 0;
+  font-family: var(--ui-font);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.welcome-open {
+  min-width: min(290px, 100%);
+  margin-top: 16px;
+}
+
+.gold-speck {
+  position: absolute;
+  z-index: -1;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--wedding-gold);
+  opacity: 0;
+  animation: speck-float 5s ease-in-out infinite;
+}
+
+.gold-speck--one {
+  top: 25%;
+  left: 18%;
+  animation-delay: 400ms;
+}
+
+.gold-speck--two {
+  top: 37%;
+  right: 19%;
+  animation-delay: 1600ms;
+}
+
+.gold-speck--three {
+  right: 24%;
+  bottom: 23%;
+  width: 3px;
+  height: 3px;
+  animation-delay: 900ms;
+}
+
+.golden-curtain {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  border-color: var(--wedding-gold);
+  border-style: solid;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--wedding-maroon) 0 14px,
+    color-mix(in oklab, var(--wedding-maroon) 87%, var(--wedding-gold)) 14px 17px
+  );
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.golden-curtain--left {
+  left: 0;
+  border-width: 0 2px 0 0;
+  transform-origin: left center;
+}
+
+.golden-curtain--right {
+  right: 0;
+  border-width: 0 0 0 2px;
+  transform-origin: right center;
+}
+
+.welcome-screen--opening .golden-curtain {
+  opacity: 1;
+  visibility: visible;
+  animation-duration: 950ms;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.welcome-screen--opening .golden-curtain--left {
+  animation-name: curtain-left;
+}
+
+.welcome-screen--opening .golden-curtain--right {
+  animation-name: curtain-right;
+}
+
+.invitation-page {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px 54px;
+}
+
+.invitation-toolbar {
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--primary);
+}
+
+.invitation-toolbar > p {
+  margin: 0;
+  font-family: var(--ui-font);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.replay-button {
+  color: var(--foreground);
+  font-family: var(--ui-font);
+  font-size: 0.74rem;
+}
+
+.replay-button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.invitation-card-wrap {
+  max-width: 940px;
+  margin: 34px auto 0;
+}
+
+.invitation-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 42px 58px 30px;
+  border: 1px solid var(--wedding-gold);
+  background-color: var(--background);
+  text-align: center;
+}
+
+.frame-corners {
+  position: absolute;
+  z-index: 0;
+  inset: 10px;
+  border: 1px solid color-mix(in oklab, var(--wedding-light-gold) 82%, transparent);
+  pointer-events: none;
+}
+
+.frame-corners .frame-corner {
+  width: 20px;
+  height: 20px;
+}
+
+.invitation-card > :not(.frame-corners) {
+  position: relative;
+  z-index: 1;
+}
+
+.card-auspicious {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin: 0 0 12px;
+  color: var(--primary);
+  font-size: 0.7rem;
+}
+
+.card-ganesha {
+  width: 108px;
+  height: 118px;
+  color: var(--foreground);
+}
+
+.card-overline,
+.section-kicker {
+  margin: 6px 0 4px;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+
+.invitation-title {
+  margin: 0;
+  color: var(--primary);
+  font-size: 2.6rem;
+  font-weight: 500;
+  line-height: 1.16;
+}
+
+.elders-name {
+  margin: 10px 0 5px;
+  font-size: 1.08rem;
+}
+
+.ornamental-divider {
+  display: flex;
+  width: min(210px, 70%);
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 14px auto;
+  color: var(--wedding-gold);
+}
+
+.ornamental-divider::before,
+.ornamental-divider::after {
+  height: 1px;
+  flex: 1;
+  background: color-mix(in oklab, var(--wedding-gold) 72%, transparent);
+  content: "";
+}
+
+.ornamental-divider span {
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.invitation-message {
+  max-width: 660px;
+  margin: 5px auto 18px;
+  color: var(--foreground);
+  font-size: 1.04rem;
+  line-height: 1.7;
+}
+
+.couple-names {
+  display: grid;
+  width: min(690px, 100%);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+
+.person-name p {
+  margin: 3px 0 0;
+  color: var(--primary);
+  font-size: 1.55rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.person-role {
+  color: var(--muted-foreground);
+  font-family: var(--ui-font);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.couple-with {
+  color: var(--wedding-gold);
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+.card-couple {
+  width: min(330px, 100%);
+  height: auto;
+  margin: 10px auto 0;
+  color: var(--foreground);
+}
+
+.groom-parents {
+  margin: 4px 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.continue-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: var(--primary);
+  font-family: var(--ui-font);
+  font-size: 0.72rem;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.continue-link svg {
+  width: 14px;
+  height: 14px;
+}
+
+.muhurtham-section,
+.venue-section,
+.family-section,
+.compliments-section,
+.contact-section {
+  position: relative;
+  padding: 66px 24px;
+  text-align: center;
+}
+
+.muhurtham-section {
+  max-width: 900px;
+  margin: 10px auto 0;
+}
+
+.section-kicker {
+  margin: 0 0 7px;
+  color: var(--wedding-gold);
+  font-size: 0.83rem;
+  font-style: italic;
+}
+
+.muhurtham-section h2,
+.venue-section h2,
+.family-section h2,
+.compliments-section h2,
+.contact-section h2 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.muhurtham-frame {
+  display: flex;
+  width: min(540px, 100%);
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 22px auto 0;
+  padding: 20px 24px;
+  border: 1px solid var(--wedding-gold);
+  outline: 1px solid color-mix(in oklab, var(--wedding-light-gold) 72%, transparent);
+  outline-offset: 5px;
+  background-color: var(--background);
+}
+
+.muhurtham-frame p,
+.muhurtham-frame time {
+  margin: 0;
+  color: var(--primary);
+  font-size: 1.24rem;
+  line-height: 1.4;
+}
+
+.muhurtham-frame time {
+  color: var(--foreground);
+  font-size: 1.08rem;
+}
+
+.muhurtham-frame span {
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+
+.countdown-wrap {
+  margin: 34px auto 0;
+}
+
+.countdown-wrap h3 {
+  margin: 0 0 14px;
+  color: var(--foreground);
+  font-family: var(--ui-font);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.countdown-grid {
+  display: grid;
+  width: min(550px, 100%);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 auto;
+}
+
+.countdown-unit {
+  display: flex;
+  min-width: 0;
+  min-height: 86px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.countdown-value {
+  color: var(--primary);
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.countdown-label {
+  margin-top: 5px;
+  color: var(--muted-foreground);
+  font-family: var(--ui-font);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+}
+
+.wedding-day-message {
+  margin: 0 auto;
+  color: var(--primary);
+  font-size: 1.2rem;
+}
+
+.venue-section {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background-color: color-mix(in oklab, var(--wedding-cream) 48%, transparent);
+}
+
+.venue-illustration-wrap {
+  width: min(230px, 72%);
+  margin: 0 auto 13px;
+}
+
+.venue-illustration {
+  width: 100%;
+  height: auto;
+  color: var(--foreground);
+}
+
+.venue-name {
+  margin: 15px 0 2px;
+  color: var(--foreground);
+  font-size: 1.42rem;
+}
+
+.venue-location {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 1rem;
+}
+
+.directions-button,
+.contact-button {
+  margin-top: 22px;
+  text-decoration: none;
+}
+
+.family-section {
+  padding-top: 72px;
+  padding-bottom: 58px;
+}
+
+.family-section .ornamental-divider {
+  margin-top: 18px;
+  margin-bottom: 18px;
+}
+
+.family-names {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 30px;
+}
+
+.family-names p {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 1.13rem;
+}
+
+.compliments-section {
+  padding-top: 48px;
+  padding-bottom: 56px;
+  border-top: 1px solid var(--border);
+}
+
+.compliments-section h2 {
+  max-width: 570px;
+  margin: 0 auto;
+}
+
+.compliments-list {
+  display: grid;
+  width: min(770px, 100%);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 26px auto 0;
+  padding: 0;
+  color: var(--foreground);
+  font-size: 0.98rem;
+  list-style: none;
+}
+
+.compliments-list li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-section {
+  padding-top: 52px;
+  padding-bottom: 50px;
+  border-top: 1px solid var(--border);
+}
+
+.contact-diya {
+  width: 60px;
+  height: 50px;
+  margin-bottom: 11px;
+  color: var(--foreground);
+}
+
+.contact-section h2 {
+  font-size: 1.12rem;
+}
+
+.contact-button {
+  margin-top: 16px;
+}
+
+.invitation-footer {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 10px 0 0;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+.invitation-footer p {
+  margin: 5px 0;
+  font-size: 0.88rem;
+}
+
+.invitation-footer .footer-family {
+  color: var(--primary);
+  font-size: 1rem;
+}
+
+[data-reveal-active="true"][data-reveal-visible="false"] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+[data-reveal-active="true"][data-reveal-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 650ms ease-out, transform 650ms ease-out;
+}
+
+@keyframes border-reveal {
+  from {
+    opacity: 0;
+    transform: scaleX(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes gentle-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes speck-float {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  45% {
+    opacity: 0.7;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes curtain-left {
+  0% {
+    transform: translateX(-100%);
+  }
+  18% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-103%);
+  }
+}
+
+@keyframes curtain-right {
+  0% {
+    transform: translateX(100%);
+  }
+  18% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(103%);
+  }
+}
+
+@media (max-width: 700px) {
+  .invitation-page {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .invitation-card {
+    padding: 34px 26px 26px;
+  }
+
+  .invitation-title {
+    font-size: 2.15rem;
+  }
+
+  .person-name p {
+    font-size: 1.2rem;
+  }
+
+  .couple-names {
+    gap: 8px;
+  }
+
+  .compliments-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px 12px;
+    font-size: 0.9rem;
+  }
+
+  .muhurtham-section,
+  .venue-section,
+  .family-section,
+  .compliments-section,
+  .contact-section {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .welcome-screen::before {
+    inset: 12px;
+  }
+
+  .welcome-frame {
+    inset: 20px;
+  }
+
+  .welcome-skip {
+    top: 23px;
+    right: 23px;
+  }
+
+  .welcome-content {
+    width: calc(100% - 50px);
+    padding-top: 32px;
+    padding-bottom: 22px;
+  }
+
+  .welcome-ganesha {
+    width: 112px;
+    height: 126px;
+  }
+
+  .welcome-family {
+    font-size: 1.55rem;
+  }
+
+  .welcome-blessing,
+  .welcome-occasion {
+    max-width: 300px;
+    font-size: 0.86rem;
+    line-height: 1.35;
+  }
+
+  .welcome-open {
+    min-width: min(270px, 100%);
+    margin-top: 12px;
+  }
+
+  .invitation-toolbar {
+    gap: 5px;
+  }
+
+  .invitation-toolbar > p {
+    font-size: 0.62rem;
+  }
+
+  .replay-button {
+    padding-right: 5px;
+    padding-left: 5px;
+    font-size: 0.66rem;
+  }
+
+  .invitation-card {
+    padding-right: 19px;
+    padding-left: 19px;
+  }
+
+  .card-auspicious {
+    font-size: 0.62rem;
+  }
+
+  .auspicious-separator {
+    margin-right: 4px;
+    margin-left: 4px;
+  }
+
+  .invitation-title {
+    font-size: 1.85rem;
+  }
+
+  .elders-name,
+  .invitation-message {
+    font-size: 0.94rem;
+  }
+
+  .couple-names {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .person-name p {
+    font-size: 1.04rem;
+  }
+
+  .person-role {
+    font-size: 0.6rem;
+  }
+
+  .groom-parents {
+    max-width: 290px;
+    font-size: 0.75rem;
+  }
+
+  .muhurtham-frame {
+    padding: 17px 13px;
+  }
+
+  .muhurtham-frame p {
+    font-size: 1.08rem;
+  }
+
+  .countdown-grid {
+    gap: 7px;
+  }
+
+  .countdown-unit {
+    min-height: 74px;
+  }
+
+  .countdown-value {
+    font-size: 1.65rem;
+  }
+
+  .countdown-label {
+    font-size: 0.57rem;
+  }
+}
+
+@media (max-height: 700px) and (max-width: 700px) {
+  .welcome-content {
+    padding-top: 25px;
+    padding-bottom: 12px;
+  }
+
+  .welcome-diya {
+    width: 45px;
+    height: 38px;
+    margin-bottom: 1px;
+  }
+
+  .welcome-ganesha {
+    width: 100px;
+    height: 110px;
+  }
+
+  .welcome-auspicious {
+    margin-bottom: 5px;
+  }
+
+  .welcome-family {
+    margin-top: 4px;
+  }
+
+  .welcome-open {
+    margin-top: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal-active="true"][data-reveal-visible="false"] {
+    opacity: 1;
+    transform: none;
   }
 }

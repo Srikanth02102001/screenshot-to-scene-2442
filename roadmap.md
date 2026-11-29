@@ -1,0 +1,3 @@
+- [x] Replace the home placeholder with the animated invitation and responsive wedding details.
+- [x] Centralize supplied invitation data and add a focused countdown/data test.
+- [ ] Verify desktop/mobile flows, tests, current preview diagnostics, and commit the finished changes.
