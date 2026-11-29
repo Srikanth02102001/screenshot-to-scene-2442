@@ -27,7 +27,13 @@ export function GaneshaIllustration({ className }: IllustrationProps) {
         <path d="M58 148c-8-4-18-4-25 2-6 5-6 13 1 17 7 3 16 0 22-5m126-14c8-4 18-4 25 2 6 5 6 13-1 17-7 3-16 0-22-5" />
         <path d="M112 202v-14h16v14" />
       </g>
-      <g className="art-gold" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.3">
+      <g
+        className="art-gold"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2.3"
+      >
         <path d="M120 32v13m-7-7h14M120 76v10m-5-5h10M103 111h34" />
         <path d="M99 145c7 5 14 7 21 7s14-2 21-7M82 211l8 7m68-7-8 7" />
         <path d="M42 67c9 1 17 7 21 16m135-16c-9 1-17 7-21 16" />
@@ -61,7 +67,13 @@ export function WeddingCoupleIllustration({ className }: IllustrationProps) {
         <path d="M144 123c14 7 25 17 34 31m38-31c-14 7-25 17-34 31" />
         <path d="M178 146c-4 9-4 18 0 27 4-9 4-18 0-27z" />
       </g>
-      <g className="art-gold" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2">
+      <g
+        className="art-gold"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2.2"
+      >
         <path d="M71 76c10-8 24-12 38-12s27 4 37 12M203 70c10-8 24-12 37-12s27 4 37 12" />
         <path d="M95 101h9m25 0h9m-17-40v9m120 25h8m23 0h8m-19-35v8" />
         <path d="M91 151c5 4 11 7 18 7s13-3 18-7m88-5c7 6 16 9 25 9s18-3 25-9" />
@@ -92,7 +104,13 @@ export function ShivaParvatiIllustration({ className }: IllustrationProps) {
         <path d="M39 15v97m-10-87h20m-20 27h20m-30 60 20-35 20 35m-35-56c4-8 10-11 15-11s11 3 15 11" />
         <path d="M129 109c10-7 19-11 29-12m-27 25c8-5 17-8 25-8" />
       </g>
-      <g className="art-gold" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
+      <g
+        className="art-gold"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      >
         <path d="M102 32v9m-4-5h8m91-1v9m-4-4h8M91 102c4 4 9 6 15 6s11-2 15-6m60 0c4 4 9 6 15 6s11-2 15-6" />
         <path d="M71 132h61m20 0h61" />
       </g>

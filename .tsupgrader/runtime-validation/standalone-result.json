@@ -1,0 +1,234 @@
+{
+  "planHash": "ea7384f378a9cebf7ac14b9c6d8849b93cd1bef05f77163c9389a642df9e8e22",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-11-29T18:38:43.2450337Z",
+  "retryCount": 3,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 744,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "typescript-typecheck",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "",
+        "durationMs": 8357
+      },
+      {
+        "name": "unit-tests",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "$ vitest run\r\n\r\n RUN  v4.1.12 D:/wedding-invitation/screenshot-to-scene-2442\r\n\r\n\r\n Test Files  3 passed (3)\r\n      Tests  8 passed (8)\r\n   Start at  00:08:11\r\n   Duration  4.80s (transform 391ms, setup 3.59s, import 1.48s, tests 256ms, environment 6.75s)\r\n\r\n",
+        "durationMs": 5947,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 8,
+          "testsPassed": 8,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "lint",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "$ eslint .\r\n\r\nD:\\wedding-invitation\\screenshot-to-scene-2442\\src\\components\\countdown.tsx\r\n  13:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components\r\n\r\nD:\\wedding-invitation\\screenshot-to-scene-2442\\src\\components\\ui\\badge.tsx\r\n  32:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components\r\n\r\nD:\\wedding-invitation\\screenshot-to-scene-2442\\src\\components\\ui\\button.tsx\r\n  49:18  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components\r\n\r\nD:\\wedding-invitation\\screenshot-to-scene-2442\\src\\components\\ui\\form.tsx\r\n  163:3  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components\r\n\r\nD:\\wedding-invitation\\screenshot-to-scene-2442\\src\\components\\ui\\navigation-menu.tsx\r\n  111:3  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components\r\n\r\nD:\\wedding-invitation\\screenshot-to-scene-2442\\src\\components\\ui\\sidebar.tsx\r\n  743:3  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components\r\n\r\nD:\\wedding-invitation\\screenshot-to-scene-2442\\src\\components\\ui\\toggle.tsx\r\n  42:18  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components\r\n\r\n\u2716 7 problems (0 errors, 7 warnings)\r\n\r\n",
+        "durationMs": 6721
+      },
+      {
+        "name": "production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "$ vite build\r\n\u001B[33mThe plugin \u0022vite-tsconfig-paths\u0022 is detected. Vite now supports tsconfig paths resolution natively via the \u001B[1mresolve.tsconfigPaths\u001B[22m option. You can remove the plugin and set \u001B[1mresolve.tsconfigPaths: true\u001B[22m in your Vite config instead.\u001B[39m\r\n\u001B[36mvite v8.1.7 \u001B[32mbuilding client environment for production...\u001B[36m\u001B[39m\r\n\u001B[2K\r\ntransforming...\u2713 1911 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\n.output/public/assets/styles-DcghTJvu.css   94.61 kB \u2502 gzip:  16.84 kB\r\n.output/public/assets/routes-Dw567K3d.js    52.23 kB \u2502 gzip:  16.96 kB\r\n.output/public/assets/index-7twmaXWj.js    340.47 kB \u2502 gzip: 109.38 kB\r\n\r\n\u001B[32m\u2713 built in 1.97s\u001B[39m\r\n\u001B[36mvite v8.1.7 \u001B[32mbuilding ssr environment for production...\u001B[36m\u001B[39m\r\n\u001B[2K\r\ntransforming...\u2713 70 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\nnode_modules/.nitro/vite/services/ssr/assets/styles-DcghTJvu.css                     94.61 kB \u2502 gzip: 16.84 kB\r\nnode_modules/.nitro/vite/services/ssr/assets/empty-plugin-adapters-D9UWiqvJ.js        0.22 kB \u2502 gzip:  0.16 kB\r\nnode_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-CUBYx5KM.js   0.54 kB \u2502 gzip:  0.31 kB\r\nnode_modules/.nitro/vite/services/ssr/assets/start-RKGGYzjZ.js                        1.57 kB \u2502 gzip:  0.71 kB\r\nnode_modules/.nitro/vite/services/ssr/assets/wedding-data-CRXCTjGA.js                 1.79 kB \u2502 gzip:  1.03 kB\r\nnode_modules/.nitro/vite/services/ssr/assets/createCsrfMiddleware-B2To0gPJ.js         3.19 kB \u2502 gzip:  1.01 kB\r\nnode_modules/.nitro/vite/services/ssr/index.js                                        4.61 kB \u2502 gzip:  1.92 kB\r\nnode_modules/.nitro/vite/services/ssr/assets/router-BQHoVNOy.js                       6.66 kB \u2502 gzip:  2.13 kB\r\nnode_modules/.nitro/vite/services/ssr/assets/routes-YoPqMtk1.js                      28.63 kB \u2502 gzip:  7.01 kB\r\nnode_modules/.nitro/vite/services/ssr/assets/server-eleL2Yze.js                      66.50 kB \u2502 gzip: 16.98 kB\r\n\r\n\u001B[32m\u2713 built in 638ms\u001B[39m\r\n\u001B[90m[\u001B[90mnitro\u001B[90m]\u001B[39m \u001B[35mo\u001B[39m Building [\u001B[35mNitro\u001B[39m] \u001B[2m(preset: \u001B[36mcloudflare-module\u001B[39m, compatibility: \u001B[36m2026-11-30\u001B[39m)\u001B[22m\r\n\u001B[90m[\u001B[90mnitro\u001B[90m]\u001B[39m \u001B[32m\u221A\u001B[39m Generated public \u001B[36m.output/public\u001B[39m\r\n\u001B[36mvite v8.1.7 \u001B[32mbuilding nitro environment for production...\u001B[36m\u001B[39m\r\n\r\n\u001B[43m\u001B[30m WARN \u001B[39m\u001B[49m \u001B[36minlineDynamicImports\u001B[39m option is ignored because the \u001B[36mcodeSplitting\u001B[39m option is specified.\r\n\r\n\u001B[2K\r\ntransforming...\u2713 1958 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\n.output/server/_ssr/empty-plugin-adapters-D9UWiqvJ.mjs         0.23 kB \u2502 gzip:   0.16 kB\r\n.output/server/_chunks/ssr-renderer.mjs                        0.60 kB \u2502 gzip:   0.36 kB\r\n.output/server/_tanstack-start-manifest_v-CUBYx5KM.mjs         0.60 kB \u2502 gzip:   0.34 kB\r\n.output/server/_libs/hookable.mjs                              1.16 kB \u2502 gzip:   0.51 kB\r\n.output/server/_runtime.mjs                                    1.18 kB \u2502 gzip:   0.57 kB\r\n.output/server/_ssr/start-RKGGYzjZ.mjs                         1.53 kB \u2502 gzip:   0.70 kB\r\n.output/server/_ssr/wedding-data-CRXCTjGA.mjs                  1.84 kB \u2502 gzip:   1.07 kB\r\n.output/server/_libs/react\u002Btanstack__react-query.mjs           2.06 kB \u2502 gzip:   0.86 kB\r\n.output/server/_ssr/createCsrfMiddleware-B2To0gPJ.mjs          3.11 kB \u2502 gzip:   1.01 kB\r\n.output/server/_libs/class-variance-authority\u002Bclsx.mjs         3.17 kB \u2502 gzip:   1.24 kB\r\n.output/server/_ssr/ssr.mjs                                    4.55 kB \u2502 gzip:   1.92 kB\r\n.output/server/_libs/radix-ui__react-slot.mjs                  5.61 kB \u2502 gzip:   1.73 kB\r\n.output/server/_ssr/router-BQHoVNOy.mjs                        7.33 kB \u2502 gzip:   2.24 kB\r\n.output/server/_libs/lucide-react.mjs                          7.75 kB \u2502 gzip:   2.02 kB\r\n.output/server/index.mjs                                       9.69 kB \u2502 gzip:   3.15 kB\r\n.output/server/_libs/h3-v2\u002Brou3\u002Bsrvx.mjs                       9.89 kB \u2502 gzip:   3.06 kB\r\n.output/server/_libs/tanstack__history.mjs                    12.33 kB \u2502 gzip:   3.66 kB\r\n.output/se\n\u2026[truncated]",
+        "durationMs": 11246
+      },
+      {
+        "name": "home-route-serves",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\u003Chtml lang=\u0022en\u0022 data-tsd-source=\u0022/src/routes/__root.tsx:114:5\u0022\u003E\u003Chead data-tsd-source=\u0022/src/routes/__root.tsx:115:7\u0022\u003E\u003Cmeta charSet=\u0022utf-8\u0022/\u003E\u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022/\u003E\u003Clink rel=\u0022stylesheet\u0022 href=\u0022/src/styles.css\u0022 data-precedence=\u0022default\u0022/\u003E\u003Clink rel=\u0022stylesheet\u0022 href=\u0022/@tanstack-start/styles.css?routes=__root__%2C%2F\u0022 data-tanstack-router-dev-styles=\u0022true\u0022 data-precedence=\u0022default\u0022/\u003E\u003Ctitle\u003EMalchalam Family Wedding Invitation\u003C/title\u003E\u003Cmeta name=\u0022author\u0022 content=\u0022Lovable\u0022/\u003E\u003Cmeta name=\u0022twitter:site\u0022 content=\u0022@Lovable\u0022/\u003E\u003Cmeta name=\u0022description\u0022 content=\u0022Join malchalam\u0026#x27;s family to celebrate Chi. La. Sow. Swapna and Chi. Raj Kumar\u0026#x27;s wedding on Thursday, 10th December 2026 in Shamshabad, R.R. Dist..\u0022/\u003E\u003Cmeta property=\u0022og:title\u0022 content=\u0022Malchalam Family Wedding Invitation\u0022/\u003E\u003Cmeta property=\u0022og:description\u0022 content=\u0022Join malchalam\u0026#x27;s family to celebrate Chi. La. Sow. Swapna and Chi. Raj Kumar\u0026#x27;s wedding on Thursday, 10th December 2026 in Shamshabad, R.R. Dist..\u0022/\u003E\u003Cmeta property=\u0022og:type\u0022 content=\u0022website\u0022/\u003E\u003Cmeta name=\u0022twitter:card\u0022 content=\u0022summary_large_image\u0022/\u003E\u003Clink rel=\u0022modulepreload\u0022 href=\u0022/@id/virtual:tanstack-start-dev-client-entry\u0022/\u003E\u003Clink rel=\u0022icon\u0022 href=\u0022/favicon.ico\u0022 type=\u0022image/x-icon\u0022/\u003E\u003C/head\u003E\u003Cbody data-tsd-source=\u0022/src/routes/__root.tsx:118:7\u0022\u003E\u003C!--$--\u003E\u003Csection aria-labelledby=\u0022welcome-title\u0022 class=\u0022welcome-screen\u0022 data-tsd-source=\u0022/src/components/welcome-screen.tsx:28:5\u0022\u003E\u003Cdiv aria-hidden=\u0022true\u0022 class=\u0022welcome-frame\u0022 data-tsd-source=\u0022/src/components/welcome-screen.tsx:32:7\u0022\u003E\u003Cspan class=\u0022frame-corner frame-corner--top-left\u0022 data-tsd-source=\u0022/src/components/welcome-screen.tsx:33:9\u0022\u003E\u003C/span\u003E\u003Cspan class=\u0022frame-corner frame-corner--top-right\u0022 data-tsd-source=\u0022/src/components/welcome-screen.tsx:34:9\u0022\u003E\u003C/span\u003E\u003Cspan class=\u0022frame-corner frame-corner--bottom-left\u0022 data-tsd-source=\u0022/src/components/welcome-screen.tsx:35:9\u0022\u003E\u003C/span\u003E\u003Cspan class=\u0022frame-corner frame-corner--bottom-right\u0022 data-tsd-source=\u0022/src/components/welcome-screen.tsx:36:9\u0022\u003E\u003C/span\u003E\u003C/div\u003E\u003Cbutton class=\u0022inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [\u0026amp;_svg]:pointer-events-none [\u0026amp;_svg]:size-4 [\u0026amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-8 rounded-md px-3 text-xs welcome-skip\u0022 data-tsd-source=\u0022/src/components/welcome-screen.tsx:39:7\u0022\u003ESkip intro\u003C/button\u003E\u003Cdiv class=\u0022welcome-content\u0022 data-tsd-source=\u0022/src/components/welcome-screen.tsx:43:7\u0022\u003E\u003Csvg aria-hidden=\u0022true\u0022 class=\u0022welcome-diya\u0022 viewBox=\u00220 0 80 66\u0022 fill=\u0022none\u0022 data-tsd-source=\u0022/src/components/wedding-art.tsx:123:5\u0022\u003E\u003Cpath class=\u0022art-gold\u0022 d=\u0022M40 5c-10 11-8 19 0 24 8-5 10-13 0-24Z\u0022 stroke=\u0022currentColor\u0022 stroke-linecap=\u0022round\u0022 stroke-linejoin=\u0022round\u0022 stroke-width=\u00222\u0022 data-tsd-source=\u0022/src/components/wedding-art.tsx:124:7\u0022\u003E\u003C/path\u003E\u003Cpath d=\u0022M12 37c7 12 17 19 28 19s21-7 28-19c-15 4-41 4-56 0Zm9 22h38\u0022 stroke=\u0022currentColor\u0022 stroke-linecap=\u0022round\u0022 stroke-linejoin=\u0022round\u0022 stroke-width=\u00222\u0022 data-tsd-source=\u0022/src/components/wedding-art.tsx:132:7\u0022\u003E\u003C/path\u003E\u003Cpath class=\u0022art-gold\u0022 d=\u0022M32 36c5 2 11 2 16 0m-24 8c10 5 22 5 32 0\u0022 stroke=\u0022currentColor\u0022 stroke-linecap=\u0022round\u0022 stroke-linejoin=\u0022round\u0022 stroke-width=\u00222\u0022 data-tsd-source=\u0022/src/components/wedding-art.tsx:139:7\u0022\u003E\u003C/path\u003E\u003C/svg\u003E\u003Cdiv class=\u0022welcome-ganesha-wrap\u0022 data-tsd-source=\u0022/src/components/welcome-screen.tsx:45:9\u0022\u003E\u003Cspan aria-hidden=\u0022true\u0022 class=\u0022welcome-mandala\u0022 data-tsd-source=\u0022/src/components/welcome-screen.tsx:46:11\u0022\u003E\u003C/span\u003E\u003Csvg aria-label=\u0022Traditional line illustration of Lord Ganesha\u0022 class=\u0022welcome-ganesha\u0022 role=\u0022img\u0022 viewBox=\u00220 0 240 260\u0022 fill=\u0022none\u0022 data-tsd-source=\u0022/src/components/wedding-art.tsx:7:5\u0022\u003E\u003Cg stroke=\u0022currentColor\u0022 stroke-linecap=\u0022round\u0022 stroke-linejoin=\u0022round\u0022 stroke-width=\u00222.3\u0022 data-tsd-source=\u0022/src/components/wedding-art.tsx:14:7\u0022\u003E\u003Cpath d=\u0022M50 222c18-12 33-15 70-15s52 3 70 15M64 228c17-7 32-10 56-10s39 3 56 10\u0022 data-tsd-source=\u0022/src/compone\n\u2026[truncated]",
+        "durationMs": 8678
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "C:\\Users\\srika\\AppData\\Roaming\\npm\\bun.CMD",
+        "args": [
+          "install",
+          "--frozen-lockfile"
+        ],
+        "cwd": "D:\\wedding-invitation\\screenshot-to-scene-2442",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": null,
+        "nodeVersion": null,
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 25892,
+          "Completed": true,
+          "ProcessesObserved": 3,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "typescript-typecheck",
+        "resolvedExecutable": "C:\\Users\\srika\\AppData\\Roaming\\npm\\bunx.CMD",
+        "args": [
+          "tsc",
+          "--noEmit"
+        ],
+        "cwd": "D:\\wedding-invitation\\screenshot-to-scene-2442",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": null,
+        "nodeVersion": null,
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 21660,
+          "Completed": true,
+          "ProcessesObserved": 4,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "unit-tests",
+        "resolvedExecutable": "C:\\Users\\srika\\AppData\\Roaming\\npm\\bun.CMD",
+        "args": [
+          "run",
+          "test"
+        ],
+        "cwd": "D:\\wedding-invitation\\screenshot-to-scene-2442",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": null,
+        "nodeVersion": null,
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 23056,
+          "Completed": true,
+          "ProcessesObserved": 11,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "lint",
+        "resolvedExecutable": "C:\\Users\\srika\\AppData\\Roaming\\npm\\bun.CMD",
+        "args": [
+          "run",
+          "lint"
+        ],
+        "cwd": "D:\\wedding-invitation\\screenshot-to-scene-2442",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": null,
+        "nodeVersion": null,
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 27112,
+          "Completed": true,
+          "ProcessesObserved": 5,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "production-build",
+        "resolvedExecutable": "C:\\Users\\srika\\AppData\\Roaming\\npm\\bun.CMD",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "D:\\wedding-invitation\\screenshot-to-scene-2442",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": null,
+        "nodeVersion": null,
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 19348,
+          "Completed": true,
+          "ProcessesObserved": 8,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "home-route-serves",
+        "resolvedExecutable": "C:\\Users\\srika\\AppData\\Roaming\\npm\\bun.CMD",
+        "args": [
+          "run",
+          "dev",
+          "--",
+          "--port",
+          "8081",
+          "--strictPort"
+        ],
+        "cwd": "D:\\wedding-invitation\\screenshot-to-scene-2442",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": null,
+        "nodeVersion": null,
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 23528,
+          "Completed": true,
+          "ProcessesObserved": 10,
+          "ProcessesTerminated": 5,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}

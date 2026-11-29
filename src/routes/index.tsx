@@ -4,6 +4,9 @@ import { ArrowDown, MapPin, Phone, RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { WeddingCountdown } from "@/components/countdown";
+import { EventTimeline } from "@/components/event-timeline";
+import { MusicPlayer } from "@/components/music-player";
+import { PhotoGallery } from "@/components/photo-gallery";
 import { Reveal } from "@/components/reveal";
 import { WelcomeScreen } from "@/components/welcome-screen";
 import {
@@ -12,22 +15,15 @@ import {
   ShivaParvatiIllustration,
   WeddingCoupleIllustration,
 } from "@/components/wedding-art";
-import { weddingData } from "@/data/wedding-data";
+import { getWeddingDescription, weddingData } from "@/data/wedding-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Malchalam Family Wedding Invitation" },
-      {
-        name: "description",
-        content:
-          "Join the Malchalam family to celebrate Swapna and Raj Kumar's wedding on 10 December 2026 in Shamshabad.",
-      },
-      { property: "og:title", content: "Malchalam Family Wedding Invitation" },
-      {
-        property: "og:description",
-        content: "A traditional wedding invitation for Swapna and Raj Kumar, 10 December 2026.",
-      },
+      { title: weddingData.siteTitle },
+      { name: "description", content: getWeddingDescription() },
+      { property: "og:title", content: weddingData.siteTitle },
+      { property: "og:description", content: getWeddingDescription() },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -36,31 +32,47 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const [welcomeVisible, setWelcomeVisible] = useState(true);
-  const completeWelcome = useCallback(() => setWelcomeVisible(false), []);
+  const [phase, setPhase] = useState<"welcome" | "opening" | "invitation">("welcome");
+  const beginOpening = useCallback(() => setPhase("opening"), []);
+  const completeWelcome = useCallback(() => setPhase("invitation"), []);
+  const replayWelcome = useCallback(() => setPhase("welcome"), []);
 
-  if (welcomeVisible) {
-    return <WelcomeScreen onComplete={completeWelcome} />;
-  }
-
-  return <WeddingInvitation onReplay={() => setWelcomeVisible(true)} />;
+  return (
+    <>
+      {phase !== "welcome" && (
+        <div
+          aria-hidden={phase === "opening"}
+          className="invitation-underlay"
+          inert={phase === "opening"}
+        >
+          <WeddingInvitation onReplay={replayWelcome} />
+        </div>
+      )}
+      {phase !== "invitation" && (
+        <WelcomeScreen onOpening={beginOpening} onComplete={completeWelcome} />
+      )}
+    </>
+  );
 }
 
 function WeddingInvitation({ onReplay }: { onReplay: () => void }) {
   return (
     <main className="invitation-page">
       <header className="invitation-toolbar">
-        <p>{weddingData.invocation}</p>
-        <Button
-          aria-label="Replay the welcome animation"
-          className="replay-button"
-          onClick={onReplay}
-          size="sm"
-          variant="ghost"
-        >
-          <RotateCcw aria-hidden="true" />
-          <span>Replay welcome</span>
-        </Button>
+        <p lang="te">{weddingData.invocation}</p>
+        <div className="toolbar-actions">
+          <MusicPlayer />
+          <Button
+            aria-label="Replay the welcome animation"
+            className="replay-button"
+            onClick={onReplay}
+            size="sm"
+            variant="ghost"
+          >
+            <RotateCcw aria-hidden="true" />
+            <span>Replay welcome</span>
+          </Button>
+        </div>
       </header>
 
       <Reveal className="invitation-card-wrap">
@@ -69,14 +81,20 @@ function WeddingInvitation({ onReplay }: { onReplay: () => void }) {
           <p className="card-auspicious">
             {weddingData.auspiciousWords.map((word, index) => (
               <span key={word}>
-                {index > 0 && <span aria-hidden="true" className="auspicious-separator">|</span>}
+                {index > 0 && (
+                  <span aria-hidden="true" className="auspicious-separator">
+                    |
+                  </span>
+                )}
                 {word}
               </span>
             ))}
           </p>
           <GaneshaIllustration className="card-ganesha" />
           <p className="card-overline">With the blessings of</p>
-          <h1 className="invitation-title" id="invitation-title">Wedding Invitation</h1>
+          <h1 className="invitation-title" id="invitation-title">
+            {weddingData.invitationTitle}
+          </h1>
           <p className="elders-name">{weddingData.elders}</p>
           <OrnamentalDivider />
           <p className="invitation-message">{weddingData.invitationMessage}</p>
@@ -104,6 +122,7 @@ function WeddingInvitation({ onReplay }: { onReplay: () => void }) {
         <p className="section-kicker">Auspicious moment</p>
         <h2>SUMUHURTHAM</h2>
         <div className="muhurtham-frame">
+          <FrameCorners />
           <p>{weddingData.wedding.dateLabel}</p>
           <time dateTime={weddingData.wedding.isoDate}>{weddingData.wedding.timeLabel}</time>
           <span>{weddingData.wedding.lagnam}</span>
@@ -115,19 +134,24 @@ function WeddingInvitation({ onReplay }: { onReplay: () => void }) {
       </Reveal>
 
       <Reveal className="venue-section" id="venue">
-        <div className="venue-illustration-wrap">
-          <ShivaParvatiIllustration className="venue-illustration" />
+        <div className="venue-card">
+          <FrameCorners />
+          <div className="venue-illustration-wrap">
+            <ShivaParvatiIllustration className="venue-illustration" />
+          </div>
+          <p className="section-kicker">Together in blessings</p>
+          <h2>VENUE</h2>
+          <p className="venue-name">{weddingData.venue.name}</p>
+          <p className="venue-location">{weddingData.venue.location}</p>
+          {weddingData.venue.mapsUrl && (
+            <Button asChild className="invitation-action directions-button" size="lg">
+              <a href={weddingData.venue.mapsUrl} rel="noreferrer" target="_blank">
+                <MapPin aria-hidden="true" />
+                Get directions
+              </a>
+            </Button>
+          )}
         </div>
-        <p className="section-kicker">Together in blessings</p>
-        <h2>VENUE</h2>
-        <p className="venue-name">{weddingData.venue.name}</p>
-        <p className="venue-location">{weddingData.venue.location}</p>
-        <Button asChild className="invitation-action directions-button" size="lg">
-          <a href={weddingData.venue.mapsUrl} rel="noreferrer" target="_blank">
-            <MapPin aria-hidden="true" />
-            Get directions
-          </a>
-        </Button>
       </Reveal>
 
       <Reveal className="family-section" id="family">
@@ -135,32 +159,38 @@ function WeddingInvitation({ onReplay }: { onReplay: () => void }) {
         <h2>INVITED BY</h2>
         <OrnamentalDivider />
         <div className="family-names">
-          {weddingData.invitedBy.map((name) => <p key={name}>{name}</p>)}
+          {weddingData.invitedBy.map((name) => (
+            <p key={name}>{name}</p>
+          ))}
         </div>
+        {weddingData.additionalFamilyMessages.length > 0 && (
+          <div className="family-messages">
+            {weddingData.additionalFamilyMessages.map((message) => (
+              <p key={message}>{message}</p>
+            ))}
+          </div>
+        )}
       </Reveal>
 
-      <Reveal className="compliments-section" id="compliments">
-        <p className="section-kicker">In celebration and friendship</p>
-        <h2>WITH BEST COMPLIMENTS FROM</h2>
-        <ul className="compliments-list">
-          {weddingData.compliments.map((name) => <li key={name}>{name}</li>)}
-        </ul>
-      </Reveal>
+      <EventTimeline />
+      <PhotoGallery />
 
       <Reveal className="contact-section" id="contact">
         <DiyaIllustration className="contact-diya" />
         <h2>FOR MORE INFORMATION</h2>
-        <Button asChild className="invitation-action contact-button" size="lg">
-          <a href={`tel:${weddingData.contactNumber}`}>
-            <Phone aria-hidden="true" />
-            Contact family
-          </a>
-        </Button>
+        {weddingData.contactNumber && (
+          <Button asChild className="invitation-action contact-button" size="lg">
+            <a href={`tel:${weddingData.contactNumber}`}>
+              <Phone aria-hidden="true" />
+              Contact family
+            </a>
+          </Button>
+        )}
       </Reveal>
 
       <footer className="invitation-footer">
         <OrnamentalDivider />
-        <p>With love and blessings,</p>
+        <p>{weddingData.closingMessage}</p>
         <p className="footer-family">{weddingData.familyName}</p>
       </footer>
     </main>

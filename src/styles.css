@@ -171,14 +171,12 @@
 }
 
 html {
-  min-width: 320px;
   scroll-behavior: smooth;
   scroll-padding-top: 24px;
 }
 
 body {
   margin: 0;
-  min-width: 320px;
   background-image: radial-gradient(color-mix(in oklab, var(--wedding-gold) 13%, transparent) 0.7px, transparent 0.8px);
   background-size: 24px 24px;
 }
@@ -195,13 +193,17 @@ a:focus-visible {
 }
 
 .welcome-screen {
-  position: relative;
+  position: fixed;
+  z-index: 10;
+  inset: 0;
   display: grid;
   min-height: 100svh;
   place-items: center;
   overflow: hidden;
   isolation: isolate;
-  background-color: var(--background);
+  background:
+    radial-gradient(ellipse at 50% 42%, color-mix(in oklab, var(--wedding-light-gold) 12%, transparent), transparent 58%),
+    var(--background);
   color: var(--foreground);
   text-align: center;
 }
@@ -268,20 +270,23 @@ a:focus-visible {
 }
 
 .welcome-content {
+  position: relative;
+  z-index: 1;
   display: flex;
-  width: min(660px, calc(100% - 72px));
+  width: min(660px, calc(100% - 88px));
   flex-direction: column;
   align-items: center;
-  padding: 38px 0 30px;
+  padding: 32px 0 24px;
   animation: gentle-rise 800ms 160ms ease-out both;
 }
 
 .welcome-diya {
-  width: 54px;
-  height: 46px;
-  margin-bottom: 5px;
+  width: 50px;
+  height: 42px;
+  margin-bottom: 3px;
   color: var(--wedding-maroon);
   filter: drop-shadow(0 0 9px color-mix(in oklab, var(--wedding-gold) 42%, transparent));
+  animation: gentle-rise 650ms 220ms ease-out both;
 }
 
 .welcome-invocation,
@@ -295,15 +300,48 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
+.welcome-invocation,
+.welcome-auspicious {
+  font-family: "Noto Serif Telugu", "Nirmala UI", "Gautami", "Noto Sans Telugu", var(--invitation-font);
+}
+
 .welcome-invocation {
-  margin: 0 0 2px;
+  margin: 1px 0 0;
+  animation: gentle-rise 650ms 720ms ease-out both;
+}
+
+.welcome-ganesha-wrap {
+  position: relative;
+  display: grid;
+  width: 154px;
+  height: 146px;
+  flex: 0 0 auto;
+  place-items: center;
+  isolation: isolate;
+}
+
+.welcome-mandala {
+  position: absolute;
+  z-index: -1;
+  width: 130px;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in oklab, var(--wedding-gold) 45%, transparent);
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      color-mix(in oklab, var(--wedding-gold) 38%, transparent) 0deg 1deg,
+      transparent 1deg 15deg
+    );
+  mask-image: radial-gradient(circle, transparent 0 48%, #000 49% 51%, transparent 52%);
+  animation: mandala-turn 48s linear infinite;
 }
 
 .welcome-ganesha {
-  width: 132px;
-  height: 148px;
+  width: 116px;
+  height: 132px;
   color: var(--foreground);
-  animation: gentle-rise 900ms 280ms ease-out both;
+  animation: reveal-scale 850ms 430ms ease-out both;
 }
 
 .art-gold {
@@ -312,12 +350,29 @@ a:focus-visible {
 
 .welcome-auspicious {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   justify-content: center;
-  gap: 5px;
-  margin: 3px 0 8px;
+  gap: 1px;
+  margin: 7px 0 9px;
   color: var(--foreground);
-  font-size: 0.7rem;
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+
+.welcome-auspicious span {
+  animation: gentle-rise 550ms ease-out both;
+}
+
+.welcome-auspicious span:nth-child(1) {
+  animation-delay: 860ms;
+}
+
+.welcome-auspicious span:nth-child(2) {
+  animation-delay: 1010ms;
+}
+
+.welcome-auspicious span:nth-child(3) {
+  animation-delay: 1160ms;
 }
 
 .auspicious-separator {
@@ -332,18 +387,29 @@ a:focus-visible {
   font-size: 0.94rem;
 }
 
+.welcome-blessing {
+  animation: gentle-rise 600ms 1220ms ease-out both;
+}
+
 .welcome-family {
   margin: 8px 0 5px;
   color: var(--primary);
-  font-size: 1.9rem;
+  font-size: clamp(1.55rem, 5vw, 2.15rem);
   font-weight: 500;
   line-height: 1.2;
+  letter-spacing: 0.045em;
   overflow-wrap: anywhere;
+  animation: gentle-rise 700ms 1380ms ease-out both;
 }
 
 .welcome-invitation {
   margin: 2px 0 4px;
   font-size: 0.72rem;
+  animation: gentle-rise 600ms 1530ms ease-out both;
+}
+
+.welcome-occasion {
+  animation: gentle-rise 600ms 1620ms ease-out both;
 }
 
 .invitation-action {
@@ -359,6 +425,7 @@ a:focus-visible {
 .welcome-open {
   min-width: min(290px, 100%);
   margin-top: 16px;
+  animation: gentle-rise 650ms 1760ms ease-out both;
 }
 
 .gold-speck {
@@ -390,6 +457,38 @@ a:focus-visible {
   width: 3px;
   height: 3px;
   animation-delay: 900ms;
+}
+
+.welcome-petal {
+  position: absolute;
+  z-index: 0;
+  width: 10px;
+  height: 15px;
+  border: 1px solid color-mix(in oklab, var(--wedding-gold) 54%, transparent);
+  border-radius: 80% 10% 80% 10%;
+  opacity: 0;
+  pointer-events: none;
+  animation: petal-drift 12s ease-in-out infinite;
+}
+
+.welcome-petal--one {
+  top: 26%;
+  left: 17%;
+  animation-delay: 1.1s;
+}
+
+.welcome-petal--two {
+  top: 35%;
+  right: 16%;
+  animation-delay: 4.5s;
+}
+
+.welcome-petal--three {
+  right: 22%;
+  bottom: 23%;
+  width: 8px;
+  height: 12px;
+  animation-delay: 7s;
 }
 
 .golden-curtain {
@@ -425,9 +524,23 @@ a:focus-visible {
 .welcome-screen--opening .golden-curtain {
   opacity: 1;
   visibility: visible;
-  animation-duration: 950ms;
+  animation-duration: 1150ms;
   animation-fill-mode: both;
   animation-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.welcome-screen--opening {
+  background: transparent;
+}
+
+.welcome-screen--opening::before,
+.welcome-screen--opening .welcome-frame,
+.welcome-screen--opening .welcome-content,
+.welcome-screen--opening .welcome-skip,
+.welcome-screen--opening .gold-speck,
+.welcome-screen--opening .welcome-petal {
+  animation: none;
+  opacity: 0;
 }
 
 .welcome-screen--opening .golden-curtain--left {
@@ -439,10 +552,24 @@ a:focus-visible {
 }
 
 .invitation-page {
+  position: relative;
   width: 100%;
   max-width: 1180px;
   margin: 0 auto;
   padding: 0 28px 54px;
+  isolation: isolate;
+  animation: invitation-enter 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.invitation-page::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 5%, color-mix(in oklab, var(--wedding-light-gold) 14%, transparent), transparent 36%),
+    transparent;
+  content: "";
+  pointer-events: none;
 }
 
 .invitation-toolbar {
@@ -460,6 +587,41 @@ a:focus-visible {
   font-family: var(--ui-font);
   font-size: 0.7rem;
   font-weight: 600;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.music-player {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.music-toggle {
+  min-height: 34px;
+  border-color: var(--border);
+  border-radius: 0;
+  color: var(--primary);
+  font-family: var(--ui-font);
+  font-size: 0.68rem;
+}
+
+.music-toggle svg {
+  width: 14px;
+  height: 14px;
+}
+
+.music-error {
+  position: absolute;
+  z-index: 2;
+  margin: 3px 0 0;
+  color: var(--primary);
+  font-family: var(--ui-font);
+  font-size: 0.65rem;
 }
 
 .replay-button {
@@ -484,10 +646,13 @@ a:focus-visible {
   flex-direction: column;
   align-items: center;
   overflow: hidden;
-  padding: 42px 58px 30px;
+  padding: 46px 58px 34px;
   border: 1px solid var(--wedding-gold);
-  background-color: var(--background);
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in oklab, var(--wedding-cream) 48%, transparent), transparent 48%),
+    var(--background);
   text-align: center;
+  animation: invitation-card-enter 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .frame-corners {
@@ -534,8 +699,9 @@ a:focus-visible {
 .invitation-title {
   margin: 0;
   color: var(--primary);
-  font-size: 2.6rem;
+  font-size: clamp(2rem, 5vw, 2.8rem);
   font-weight: 500;
+  letter-spacing: 0.055em;
   line-height: 1.16;
 }
 
@@ -588,7 +754,9 @@ a:focus-visible {
 .person-name p {
   margin: 3px 0 0;
   color: var(--primary);
-  font-size: 1.55rem;
+  font-family: "Segoe Script", "URW Chancery L", "Brush Script MT", var(--invitation-font);
+  font-size: clamp(1.35rem, 3.1vw, 1.8rem);
+  font-style: italic;
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
@@ -641,7 +809,6 @@ a:focus-visible {
 .muhurtham-section,
 .venue-section,
 .family-section,
-.compliments-section,
 .contact-section {
   position: relative;
   padding: 66px 24px;
@@ -663,7 +830,6 @@ a:focus-visible {
 .muhurtham-section h2,
 .venue-section h2,
 .family-section h2,
-.compliments-section h2,
 .contact-section h2 {
   margin: 0;
   color: var(--primary);
@@ -674,6 +840,7 @@ a:focus-visible {
 }
 
 .muhurtham-frame {
+  position: relative;
   display: flex;
   width: min(540px, 100%);
   flex-direction: column;
@@ -685,6 +852,21 @@ a:focus-visible {
   outline: 1px solid color-mix(in oklab, var(--wedding-light-gold) 72%, transparent);
   outline-offset: 5px;
   background-color: var(--background);
+}
+
+.muhurtham-frame > :not(.frame-corners) {
+  position: relative;
+  z-index: 1;
+}
+
+.muhurtham-frame .frame-corners {
+  inset: 7px;
+  border-color: color-mix(in oklab, var(--wedding-light-gold) 78%, transparent);
+}
+
+.muhurtham-frame .frame-corner {
+  width: 15px;
+  height: 15px;
 }
 
 .muhurtham-frame p,
@@ -758,9 +940,27 @@ a:focus-visible {
 }
 
 .venue-section {
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  background-color: color-mix(in oklab, var(--wedding-cream) 48%, transparent);
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.venue-card {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 30px 24px;
+  border: 1px solid var(--border);
+  background-color: color-mix(in oklab, var(--wedding-cream) 40%, var(--background));
+  isolation: isolate;
+}
+
+.venue-card > :not(.frame-corners) {
+  position: relative;
+  z-index: 1;
+}
+
+.venue-card .frame-corners {
+  inset: 8px;
 }
 
 .venue-illustration-wrap {
@@ -815,32 +1015,107 @@ a:focus-visible {
   font-size: 1.13rem;
 }
 
-.compliments-section {
-  padding-top: 48px;
-  padding-bottom: 56px;
+.family-messages {
+  margin-top: 18px;
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.family-messages p {
+  margin: 5px 0;
+}
+
+.events-section,
+.gallery-section {
+  padding: 58px 24px;
   border-top: 1px solid var(--border);
+  text-align: center;
 }
 
-.compliments-section h2 {
-  max-width: 570px;
-  margin: 0 auto;
+.events-section h2,
+.gallery-section h2 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.35;
 }
 
-.compliments-list {
+.event-list {
   display: grid;
-  width: min(770px, 100%);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px 20px;
-  margin: 26px auto 0;
-  padding: 0;
-  color: var(--foreground);
-  font-size: 0.98rem;
-  list-style: none;
+  max-width: 900px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 14px;
+  margin: 24px auto 0;
 }
 
-.compliments-list li {
+.event-card {
   min-width: 0;
-  overflow-wrap: anywhere;
+  padding: 20px 16px;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.event-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--wedding-gold);
+}
+
+.event-card h3 {
+  margin: 8px 0;
+  color: var(--primary);
+  font-size: 1.16rem;
+  font-weight: 500;
+}
+
+.event-card p {
+  margin: 4px 0;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+
+.event-card .event-venue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.event-venue svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+
+.gallery-grid {
+  display: grid;
+  max-width: 920px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+  margin: 24px auto 0;
+}
+
+.gallery-item {
+  min-width: 0;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.gallery-item figcaption {
+  padding: 9px 4px 2px;
+  color: var(--muted-foreground);
+  font-size: 0.88rem;
 }
 
 .contact-section {
@@ -915,6 +1190,43 @@ a:focus-visible {
   }
 }
 
+@keyframes reveal-scale {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes invitation-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes invitation-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mandala-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
 @keyframes speck-float {
   0%,
   100% {
@@ -927,26 +1239,37 @@ a:focus-visible {
   }
 }
 
-@keyframes curtain-left {
+@keyframes petal-drift {
   0% {
-    transform: translateX(-100%);
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) rotate(-18deg);
   }
   18% {
-    transform: translateX(0);
+    opacity: 0.52;
+  }
+  82% {
+    opacity: 0.36;
   }
   100% {
+    opacity: 0;
+    transform: translate3d(30px, 72px, 0) rotate(35deg);
+  }
+}
+
+@keyframes curtain-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
     transform: translateX(-103%);
   }
 }
 
 @keyframes curtain-right {
-  0% {
-    transform: translateX(100%);
-  }
-  18% {
+  from {
     transform: translateX(0);
   }
-  100% {
+  to {
     transform: translateX(103%);
   }
 }
@@ -973,16 +1296,9 @@ a:focus-visible {
     gap: 8px;
   }
 
-  .compliments-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px 12px;
-    font-size: 0.9rem;
-  }
-
   .muhurtham-section,
   .venue-section,
   .family-section,
-  .compliments-section,
   .contact-section {
     padding-right: 8px;
     padding-left: 8px;
@@ -1034,8 +1350,19 @@ a:focus-visible {
     gap: 5px;
   }
 
+  .toolbar-actions {
+    gap: 2px;
+  }
+
   .invitation-toolbar > p {
     font-size: 0.62rem;
+  }
+
+  .music-toggle {
+    gap: 4px;
+    padding-right: 7px;
+    padding-left: 7px;
+    font-size: 0.59rem;
   }
 
   .replay-button {
@@ -1047,6 +1374,11 @@ a:focus-visible {
   .invitation-card {
     padding-right: 19px;
     padding-left: 19px;
+  }
+
+  .venue-card {
+    padding-right: 17px;
+    padding-left: 17px;
   }
 
   .card-auspicious {
@@ -1068,8 +1400,8 @@ a:focus-visible {
   }
 
   .couple-names {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    gap: 5px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
   }
 
   .person-name p {
@@ -1078,6 +1410,10 @@ a:focus-visible {
 
   .person-role {
     font-size: 0.6rem;
+  }
+
+  .couple-with {
+    font-size: 0.95rem;
   }
 
   .groom-parents {
@@ -1108,6 +1444,12 @@ a:focus-visible {
   .countdown-label {
     font-size: 0.57rem;
   }
+
+  .events-section,
+  .gallery-section {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
 }
 
 @media (max-height: 700px) and (max-width: 700px) {
@@ -1123,8 +1465,24 @@ a:focus-visible {
   }
 
   .welcome-ganesha {
-    width: 100px;
-    height: 110px;
+    width: 94px;
+    height: 104px;
+  }
+
+  .welcome-ganesha-wrap {
+    width: 126px;
+    height: 116px;
+  }
+
+  .welcome-mandala {
+    width: 106px;
+  }
+
+  .welcome-auspicious {
+    gap: 0;
+    margin-top: 4px;
+    margin-bottom: 6px;
+    font-size: 0.76rem;
   }
 
   .welcome-auspicious {
@@ -1140,18 +1498,142 @@ a:focus-visible {
   }
 }
 
+@media (max-height: 560px) {
+  .welcome-content {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .welcome-diya {
+    width: 38px;
+    height: 32px;
+    margin-bottom: 0;
+  }
+
+  .welcome-ganesha-wrap {
+    width: 104px;
+    height: 96px;
+  }
+
+  .welcome-ganesha {
+    width: 78px;
+    height: 88px;
+  }
+
+  .welcome-mandala {
+    width: 86px;
+  }
+
+  .welcome-invocation {
+    font-size: 0.72rem;
+  }
+
+  .welcome-auspicious {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 9px;
+    margin: 3px 0 4px;
+    font-size: 0.72rem;
+  }
+
+  .welcome-blessing,
+  .welcome-occasion {
+    font-size: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .welcome-family {
+    margin: 4px 0 3px;
+    font-size: clamp(1.3rem, 4vw, 1.8rem);
+  }
+
+  .welcome-invitation {
+    margin: 0 0 2px;
+    font-size: 0.68rem;
+  }
+
+  .welcome-open {
+    min-height: 40px;
+    margin-top: 6px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  html {
+    scroll-behavior: auto;
+  }
+
+  .welcome-screen::before,
+  .welcome-frame {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .welcome-content,
+  .welcome-diya,
+  .welcome-ganesha,
+  .welcome-invocation,
+  .welcome-auspicious span,
+  .welcome-blessing,
+  .welcome-family,
+  .welcome-invitation,
+  .welcome-occasion,
+  .welcome-open {
+    animation-name: reduced-fade-in;
+    animation-duration: 240ms;
+    animation-delay: 0ms;
+    animation-iteration-count: 1;
+    animation-fill-mode: both;
+    transform: none !important;
+  }
+
+  .welcome-mandala,
+  .gold-speck,
+  .welcome-petal {
+    animation: none;
+  }
+
+  .welcome-screen--opening .golden-curtain {
+    animation-name: reduced-curtain-fade !important;
+    animation-duration: 550ms;
+    animation-delay: 0ms;
+    animation-iteration-count: 1;
+    animation-fill-mode: both;
+    transform: none !important;
+  }
+
+  .invitation-page,
+  .invitation-card {
+    animation: reduced-fade-in 240ms ease-out both;
   }
 
   [data-reveal-active="true"][data-reveal-visible="false"] {
     opacity: 1;
     transform: none;
+  }
+
+  [data-reveal-active="true"][data-reveal-visible="true"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  @keyframes reduced-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes reduced-curtain-fade {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
   }
 }

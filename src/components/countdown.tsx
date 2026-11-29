@@ -40,13 +40,23 @@ export function WeddingCountdown() {
   useEffect(() => {
     const updateCountdown = () => setCountdown(getCountdownValue(Date.now()));
     updateCountdown();
-    const intervalId = window.setInterval(updateCountdown, 1000);
+    if (getCountdownValue(Date.now()).finished) return;
+
+    const intervalId = window.setInterval(() => {
+      const nextCountdown = getCountdownValue(Date.now());
+      setCountdown(nextCountdown);
+      if (nextCountdown.finished) window.clearInterval(intervalId);
+    }, 1000);
 
     return () => window.clearInterval(intervalId);
   }, []);
 
   if (countdown?.finished) {
-    return <p className="wedding-day-message">The wedding day is here. With love, the Malchalam family.</p>;
+    return (
+      <p className="wedding-day-message">
+        The wedding day is here. With love, the Malchalam family.
+      </p>
+    );
   }
 
   return (

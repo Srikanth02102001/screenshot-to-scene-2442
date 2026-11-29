@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { getWeddingDescription, weddingData } from "../data/wedding-data";
 
 function NotFoundComponent() {
   return (
@@ -79,11 +80,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Malchalam Family Wedding Invitation" },
-      { name: "description", content: "A traditional wedding invitation for the Malchalam family." },
+      { title: weddingData.siteTitle },
+      {
+        name: "description",
+        content: getWeddingDescription(),
+      },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Malchalam Family Wedding Invitation" },
-      { property: "og:description", content: "A traditional wedding invitation for the Malchalam family." },
+      { property: "og:title", content: weddingData.siteTitle },
+      {
+        property: "og:description",
+        content: getWeddingDescription(),
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },

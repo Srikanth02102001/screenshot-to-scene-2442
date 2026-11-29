@@ -4,23 +4,25 @@ import { weddingData } from "@/data/wedding-data";
 import { DiyaIllustration, GaneshaIllustration } from "@/components/wedding-art";
 
 type WelcomeScreenProps = {
+  onOpening: () => void;
   onComplete: () => void;
 };
 
-export function WelcomeScreen({ onComplete }: WelcomeScreenProps) {
+export function WelcomeScreen({ onOpening, onComplete }: WelcomeScreenProps) {
   const [opening, setOpening] = useState(false);
 
   useEffect(() => {
     if (!opening) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      onComplete();
-      return;
-    }
-
-    const timeoutId = window.setTimeout(onComplete, 950);
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timeoutId = window.setTimeout(onComplete, prefersReducedMotion ? 600 : 1200);
     return () => window.clearTimeout(timeoutId);
   }, [onComplete, opening]);
+
+  const handleOpen = () => {
+    onOpening();
+    setOpening(true);
+  };
 
   return (
     <section
@@ -34,36 +36,31 @@ export function WelcomeScreen({ onComplete }: WelcomeScreenProps) {
         <span className="frame-corner frame-corner--bottom-right" />
       </div>
 
-      <Button
-        className="welcome-skip"
-        onClick={onComplete}
-        size="sm"
-        variant="ghost"
-      >
+      <Button className="welcome-skip" onClick={onComplete} size="sm" variant="ghost">
         Skip intro
       </Button>
 
       <div className="welcome-content">
         <DiyaIllustration className="welcome-diya" />
-        <p className="welcome-invocation">{weddingData.invocation}</p>
-        <GaneshaIllustration className="welcome-ganesha" />
-        <p className="welcome-auspicious">
-          {weddingData.auspiciousWords.map((word, index) => (
-            <span key={word}>
-              {index > 0 && <span aria-hidden="true" className="auspicious-separator">|</span>}
-              {word}
-            </span>
-          ))}
+        <div className="welcome-ganesha-wrap">
+          <span aria-hidden="true" className="welcome-mandala" />
+          <GaneshaIllustration className="welcome-ganesha" />
+        </div>
+        <p className="welcome-invocation" lang="te">
+          {weddingData.invocation}
         </p>
+        <div aria-label="Auspicious Telugu blessings" className="welcome-auspicious" lang="te">
+          {weddingData.welcomeAuspiciousWords.map((word) => (
+            <span key={word}>{word}</span>
+          ))}
+        </div>
         <p className="welcome-blessing">{weddingData.welcomeBlessing}</p>
-        <h1 className="welcome-family" id="welcome-title">{weddingData.familyName}</h1>
+        <h1 className="welcome-family" id="welcome-title">
+          {weddingData.familyName}
+        </h1>
         <p className="welcome-invitation">{weddingData.openingInvite}</p>
         <p className="welcome-occasion">{weddingData.occasionLine}</p>
-        <Button
-          className="invitation-action welcome-open"
-          onClick={() => setOpening(true)}
-          size="lg"
-        >
+        <Button className="invitation-action welcome-open" onClick={handleOpen} size="lg">
           Open wedding invitation
         </Button>
       </div>
@@ -73,6 +70,9 @@ export function WelcomeScreen({ onComplete }: WelcomeScreenProps) {
       <span aria-hidden="true" className="gold-speck gold-speck--one" />
       <span aria-hidden="true" className="gold-speck gold-speck--two" />
       <span aria-hidden="true" className="gold-speck gold-speck--three" />
+      <span aria-hidden="true" className="welcome-petal welcome-petal--one" />
+      <span aria-hidden="true" className="welcome-petal welcome-petal--two" />
+      <span aria-hidden="true" className="welcome-petal welcome-petal--three" />
     </section>
   );
 }

@@ -1,11 +1,15 @@
 export const weddingData = {
+  siteTitle: "Malchalam Family Wedding Invitation",
   familyName: "MALCHALAM'S FAMILY",
   auspiciousWords: ["SRIRASTHU", "SUBHAMASTHU", "AVIGHNAMASTHU"],
-  invocation: "|| SHRI GANESHAYA NAMAH ||",
+  welcomeAuspiciousWords: ["శ్రీరస్తు", "శుభమస్తు", "అవిఘ్నమస్తు"],
+  invocation: "|| శ్రీ గణేశాయ నమః ||",
   welcomeBlessing: "With the blessings of God and our elders",
   openingInvite: "CORDIALLY INVITES YOU",
   occasionLine: "To celebrate a beautiful wedding occasion",
-  elders: "Smt. Malchalam Yadamma - Late Pentaiah",
+  invitationTitle: "WEDDING INVITATION",
+  closingMessage: "With love and blessings,",
+  elders: "Smt. Malchalam Yadamma – Late Pentaiah",
   invitationMessage:
     "We solicit your gracious presence with family & friends on the auspicious occasion of the marriage of our younger daughter.",
   bride: "Chi. La. Sow. Swapna",
@@ -25,20 +29,17 @@ export const weddingData = {
   },
   invitedBy: ["Smt. Malchalam Aruna", "Sri Malchalam Shankar"],
   contactNumber: "9640343134",
-  compliments: [
-    "G. Venkatesh",
-    "M. Mahathma Rao",
-    "M. Sai Krishna",
-    "G. Narayana",
-    "N. Chandrasekhar",
-    "E. Narsimha",
-    "N. Prabhakar",
-    "G. Maneendra",
-    "E. Shivaramakrishna",
-    "M. Narsimha",
-    "M. Srinivas",
-    "M. Suresh",
-    "Near & Dear",
-  ],
-  additionalEvents: [] as const,
+  additionalEvents: [] as {
+    title: string;
+    dateLabel?: string;
+    timeLabel?: string;
+    venue?: string;
+  }[],
+  additionalFamilyMessages: [] as string[],
+  galleryImages: [] as { src: string; alt: string; caption?: string }[],
+  musicSrc: null as string | null,
 };
+
+export function getWeddingDescription() {
+  return `Join ${weddingData.familyName.toLowerCase()} to celebrate ${weddingData.bride} and ${weddingData.groom}'s wedding on ${weddingData.wedding.dateLabel} in ${weddingData.venue.location}.`;
+}
