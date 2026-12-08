@@ -12,9 +12,15 @@ export const weddingData = {
   occasionLine: "To celebrate a beautiful wedding occasion",
   invitationTitle: "WEDDING INVITATION",
   closingMessage: "With love and blessings,",
-  elders: "Smt. Malchalam Yadamma – Late Pentaiah",
   invitationMessage:
-    "We solicit your gracious presence with family & friends to join us for the auspicious wedding celebration.",
+    "We solicit your gracious presence with family & friends on the auspicious occasion of the marriage of our younger daughter.",
+  bride: "Chi. La. Sow. Swapna",
+  groom: "Chi. Raj Kumar",
+  groomParents: "(Only S/o. Smt. & Sri Vasala Rajeshwari - Ravi)",
+  coupleImage: {
+    src: "/images/elegant-wedding-couple-silhouette-clipart-featuring-bride-and-groom-in-shadi-mandap-for-invitation-card-design-free-vector.png",
+    alt: "Bride and groom holding hands beneath a traditional wedding mandap",
+  },
   wedding: {
     isoDate: "2026-12-10T10:52:00+05:30",
     dateLabel: "Thursday, 10th December 2026",
@@ -26,6 +32,10 @@ export const weddingData = {
     name: "Athidhi Convention",
     location: "Shamshabad, R.R. Dist.",
     mapsUrl: "https://maps.app.goo.gl/piZjk9YfZakQbLoZ8?g_st=ic",
+    image: {
+      src: "/images/c1be89d3c97a73a2f473b28d0d628718.png",
+      alt: "Traditional wedding mandap decorated with flowers and golden ornaments",
+    },
   },
   invitedBy: ["Smt. Malchalam Aruna", "Sri Malchalam Shankar"],
   contactNumber: "9640343134",
@@ -41,5 +51,5 @@ export const weddingData = {
 };
 
 export function getWeddingDescription() {
-  return `Join ${weddingData.familyName.toLowerCase()} for the wedding celebration on ${weddingData.wedding.dateLabel} in ${weddingData.venue.location}.`;
+  return `Join ${weddingData.familyName.toLowerCase()} to celebrate ${weddingData.bride} and ${weddingData.groom}'s wedding on ${weddingData.wedding.dateLabel} in ${weddingData.venue.location}.`;
 }

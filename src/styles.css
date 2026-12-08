@@ -904,14 +904,14 @@ a:focus-visible {
 }
 
 .venue-illustration-wrap {
-  width: min(230px, 72%);
+  width: min(340px, 100%);
   margin: 0 auto 13px;
 }
 
 .venue-illustration {
   width: 100%;
   height: auto;
-  color: var(--foreground);
+  object-fit: contain;
 }
 
 .venue-name {
@@ -1695,6 +1695,42 @@ body {
   line-height: 1.85;
 }
 
+.couple-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.couple-name {
+  margin: 0;
+  color: var(--wedding-maroon);
+  font-family: var(--invitation-font);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.couple-connector,
+.couple-parents {
+  margin: 0;
+  color: var(--wedding-ink);
+}
+
+.couple-connector {
+  font-style: italic;
+}
+
+.couple-parents {
+  font-size: 0.88rem;
+}
+
+.couple-image {
+  width: min(280px, 72vw);
+  height: auto;
+  margin-top: 8px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
 .invitation-floral-divider {
   display: flex;
   width: min(250px, 70%);
@@ -1853,11 +1889,7 @@ body {
 }
 
 .venue-illustration-wrap {
-  width: min(250px, 72%);
-}
-
-.venue-illustration {
-  color: var(--wedding-maroon);
+  width: min(340px, 100%);
 }
 
 .venue-name {

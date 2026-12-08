@@ -9,7 +9,7 @@ import { MusicPlayer } from "@/components/music-player";
 import { PhotoGallery } from "@/components/photo-gallery";
 import { Reveal } from "@/components/reveal";
 import { WelcomeScreen } from "@/components/welcome-screen";
-import { DiyaIllustration, MandapIllustration } from "@/components/wedding-art";
+import { DiyaIllustration } from "@/components/wedding-art";
 import { getWeddingDescription, weddingData } from "@/data/wedding-data";
 
 export const Route = createFileRoute("/")({
@@ -96,7 +96,7 @@ function WeddingInvitation({ onReplay }: { onReplay: () => void }) {
                 width="769"
               />
             </div>
-            <p className="card-overline">With the blessings of</p>
+
             <h1 className="invitation-title" id="invitation-title">
               {weddingData.invitationTitle}
             </h1>
@@ -104,6 +104,21 @@ function WeddingInvitation({ onReplay }: { onReplay: () => void }) {
             <OrnamentalDivider />
           </div>
           <p className="invitation-message">{weddingData.invitationMessage}</p>
+          <div className="couple-details">
+            <p className="couple-name">{weddingData.bride}</p>
+            <p className="couple-connector">with</p>
+            <p className="couple-name">{weddingData.groom}</p>
+            <p className="couple-parents">{weddingData.groomParents}</p>
+            <img
+              alt={weddingData.coupleImage.alt}
+              className="couple-image"
+              decoding="async"
+              height="320"
+              loading="lazy"
+              src={weddingData.coupleImage.src}
+              width="320"
+            />
+          </div>
           <div aria-hidden="true" className="invitation-floral-divider">
             <span />
             <span />
@@ -133,9 +148,17 @@ function WeddingInvitation({ onReplay }: { onReplay: () => void }) {
       <Reveal className="venue-section" id="venue">
         <div className="venue-card">
           <FrameCorners />
-          <p className="section-kicker">Marriage Mandapam</p>
+
           <div className="venue-illustration-wrap">
-            <MandapIllustration className="venue-illustration" />
+            <img
+              alt={weddingData.venue.image.alt}
+              className="venue-illustration"
+              decoding="async"
+              height="960"
+              loading="lazy"
+              src={weddingData.venue.image.src}
+              width="960"
+            />
           </div>
           <h2>VENUE</h2>
           <p className="venue-name">{weddingData.venue.name}</p>
