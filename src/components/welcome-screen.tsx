@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { weddingData } from "@/data/wedding-data";
-import { DiyaIllustration, GaneshaIllustration } from "@/components/wedding-art";
+import { DiyaIllustration } from "@/components/wedding-art";
 
 type WelcomeScreenProps = {
   onOpening: () => void;
@@ -15,7 +15,7 @@ export function WelcomeScreen({ onOpening, onComplete }: WelcomeScreenProps) {
     if (!opening) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timeoutId = window.setTimeout(onComplete, prefersReducedMotion ? 600 : 1200);
+    const timeoutId = window.setTimeout(onComplete, prefersReducedMotion ? 600 : 1800);
     return () => window.clearTimeout(timeoutId);
   }, [onComplete, opening]);
 
@@ -43,12 +43,16 @@ export function WelcomeScreen({ onOpening, onComplete }: WelcomeScreenProps) {
       <div className="welcome-content">
         <DiyaIllustration className="welcome-diya" />
         <div className="welcome-ganesha-wrap">
-          <span aria-hidden="true" className="welcome-mandala" />
-          <GaneshaIllustration className="welcome-ganesha" />
+          <img
+            alt={weddingData.ganeshaImage.alt}
+            className="welcome-ganesha-image"
+            decoding="async"
+            fetchPriority="high"
+            height="768"
+            src={weddingData.ganeshaImage.src}
+            width="769"
+          />
         </div>
-        <p className="welcome-invocation" lang="te">
-          {weddingData.invocation}
-        </p>
         <div aria-label="Auspicious Telugu blessings" className="welcome-auspicious" lang="te">
           {weddingData.welcomeAuspiciousWords.map((word) => (
             <span key={word}>{word}</span>

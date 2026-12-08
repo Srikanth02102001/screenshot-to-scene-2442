@@ -9,12 +9,7 @@ import { MusicPlayer } from "@/components/music-player";
 import { PhotoGallery } from "@/components/photo-gallery";
 import { Reveal } from "@/components/reveal";
 import { WelcomeScreen } from "@/components/welcome-screen";
-import {
-  DiyaIllustration,
-  GaneshaIllustration,
-  ShivaParvatiIllustration,
-  WeddingCoupleIllustration,
-} from "@/components/wedding-art";
+import { DiyaIllustration, MandapIllustration } from "@/components/wedding-art";
 import { getWeddingDescription, weddingData } from "@/data/wedding-data";
 
 export const Route = createFileRoute("/")({
@@ -59,7 +54,7 @@ function WeddingInvitation({ onReplay }: { onReplay: () => void }) {
   return (
     <main className="invitation-page">
       <header className="invitation-toolbar">
-        <p lang="te">{weddingData.invocation}</p>
+        <p>{weddingData.familyName}</p>
         <div className="toolbar-actions">
           <MusicPlayer />
           <Button
@@ -78,40 +73,42 @@ function WeddingInvitation({ onReplay }: { onReplay: () => void }) {
       <Reveal className="invitation-card-wrap">
         <section aria-labelledby="invitation-title" className="invitation-card">
           <FrameCorners />
-          <p className="card-auspicious">
-            {weddingData.auspiciousWords.map((word, index) => (
-              <span key={word}>
-                {index > 0 && (
-                  <span aria-hidden="true" className="auspicious-separator">
-                    |
-                  </span>
-                )}
-                {word}
-              </span>
-            ))}
-          </p>
-          <GaneshaIllustration className="card-ganesha" />
-          <p className="card-overline">With the blessings of</p>
-          <h1 className="invitation-title" id="invitation-title">
-            {weddingData.invitationTitle}
-          </h1>
-          <p className="elders-name">{weddingData.elders}</p>
-          <OrnamentalDivider />
-          <p className="invitation-message">{weddingData.invitationMessage}</p>
-
-          <div className="couple-names">
-            <div className="person-name">
-              <span className="person-role">Bride</span>
-              <p>{weddingData.bride}</p>
+          <div className="invitation-card-header">
+            <p className="card-auspicious">
+              {weddingData.auspiciousWords.map((word, index) => (
+                <span key={word}>
+                  {index > 0 && (
+                    <span aria-hidden="true" className="auspicious-separator">
+                      |
+                    </span>
+                  )}
+                  {word}
+                </span>
+              ))}
+            </p>
+            <div className="card-crest">
+              <img
+                alt={weddingData.ganeshaImage.alt}
+                className="card-ganesha"
+                decoding="async"
+                height="768"
+                src={weddingData.ganeshaImage.src}
+                width="769"
+              />
             </div>
-            <span className="couple-with">with</span>
-            <div className="person-name">
-              <span className="person-role">Groom</span>
-              <p>{weddingData.groom}</p>
-            </div>
+            <p className="card-overline">With the blessings of</p>
+            <h1 className="invitation-title" id="invitation-title">
+              {weddingData.invitationTitle}
+            </h1>
+            <p className="elders-name">{weddingData.elders}</p>
+            <OrnamentalDivider />
           </div>
-          <WeddingCoupleIllustration className="card-couple" />
-          <p className="groom-parents">{weddingData.groomParents}</p>
+          <p className="invitation-message">{weddingData.invitationMessage}</p>
+          <div aria-hidden="true" className="invitation-floral-divider">
+            <span />
+            <span />
+            <span />
+          </div>
           <a className="continue-link" href="#muhurtham">
             Wedding details <ArrowDown aria-hidden="true" />
           </a>
@@ -136,10 +133,10 @@ function WeddingInvitation({ onReplay }: { onReplay: () => void }) {
       <Reveal className="venue-section" id="venue">
         <div className="venue-card">
           <FrameCorners />
+          <p className="section-kicker">Marriage Mandapam</p>
           <div className="venue-illustration-wrap">
-            <ShivaParvatiIllustration className="venue-illustration" />
+            <MandapIllustration className="venue-illustration" />
           </div>
-          <p className="section-kicker">Together in blessings</p>
           <h2>VENUE</h2>
           <p className="venue-name">{weddingData.venue.name}</p>
           <p className="venue-location">{weddingData.venue.location}</p>

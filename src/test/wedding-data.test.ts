@@ -6,7 +6,7 @@ import { getCountdownValue } from "@/components/countdown";
 import { EventTimeline } from "@/components/event-timeline";
 import { MusicPlayer } from "@/components/music-player";
 import { PhotoGallery } from "@/components/photo-gallery";
-import { weddingData } from "@/data/wedding-data";
+import { getWeddingDescription, weddingData } from "@/data/wedding-data";
 
 describe("wedding invitation details", () => {
   it("keeps the supplied muhurtham at 10:52 AM in Asia/Kolkata", () => {
@@ -16,9 +16,13 @@ describe("wedding invitation details", () => {
     expect(weddingData.wedding.timeLabel).toBe("At 10:52 AM");
   });
 
-  it("uses the supplied Telugu welcome text and omits the compliments section", () => {
-    expect(weddingData.invocation).toBe("|| శ్రీ గణేశాయ నమః ||");
+  it("keeps the auspicious Telugu headings and excludes couple details from invitation copy", () => {
     expect(weddingData.welcomeAuspiciousWords).toEqual(["శ్రీరస్తు", "శుభమస్తు", "అవిఘ్నమస్తు"]);
+    expect("invocation" in weddingData).toBe(false);
+    expect("bride" in weddingData).toBe(false);
+    expect("groom" in weddingData).toBe(false);
+    expect(weddingData.invitationMessage).not.toMatch(/bride|groom|daughter/i);
+    expect(getWeddingDescription()).not.toMatch(/Swapna|Raj Kumar|Ganesha/i);
     expect("compliments" in weddingData).toBe(false);
   });
 

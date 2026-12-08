@@ -3,7 +3,10 @@ export const weddingData = {
   familyName: "MALCHALAM'S FAMILY",
   auspiciousWords: ["SRIRASTHU", "SUBHAMASTHU", "AVIGHNAMASTHU"],
   welcomeAuspiciousWords: ["శ్రీరస్తు", "శుభమస్తు", "అవిఘ్నమస్తు"],
-  invocation: "|| శ్రీ గణేశాయ నమః ||",
+  ganeshaImage: {
+    src: "/images/ganesha-outline.png",
+    alt: "Intricately detailed Lord Ganpati illustration inside a floral ornamental frame",
+  },
   welcomeBlessing: "With the blessings of God and our elders",
   openingInvite: "CORDIALLY INVITES YOU",
   occasionLine: "To celebrate a beautiful wedding occasion",
@@ -11,10 +14,7 @@ export const weddingData = {
   closingMessage: "With love and blessings,",
   elders: "Smt. Malchalam Yadamma – Late Pentaiah",
   invitationMessage:
-    "We solicit your gracious presence with family & friends on the auspicious occasion of the marriage of our younger daughter.",
-  bride: "Chi. La. Sow. Swapna",
-  groom: "Chi. Raj Kumar",
-  groomParents: "(Only S/o. Smt. & Sri Vasala Rajeshwari - Ravi)",
+    "We solicit your gracious presence with family & friends to join us for the auspicious wedding celebration.",
   wedding: {
     isoDate: "2026-12-10T10:52:00+05:30",
     dateLabel: "Thursday, 10th December 2026",
@@ -41,5 +41,5 @@ export const weddingData = {
 };
 
 export function getWeddingDescription() {
-  return `Join ${weddingData.familyName.toLowerCase()} to celebrate ${weddingData.bride} and ${weddingData.groom}'s wedding on ${weddingData.wedding.dateLabel} in ${weddingData.venue.location}.`;
+  return `Join ${weddingData.familyName.toLowerCase()} for the wedding celebration on ${weddingData.wedding.dateLabel} in ${weddingData.venue.location}.`;
 }

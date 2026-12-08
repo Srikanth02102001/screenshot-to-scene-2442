@@ -22,6 +22,17 @@ function mockReducedMotion(matches: boolean) {
 }
 
 describe("Welcome screen transition", () => {
+  it("shows the supplied Lord Ganesha artwork in the welcome screen", () => {
+    render(<WelcomeScreen onOpening={vi.fn()} onComplete={vi.fn()} />);
+
+    expect(
+      screen.getByRole("img", {
+        name: "Intricately detailed Lord Ganpati illustration inside a floral ornamental frame",
+      }),
+    ).toHaveAttribute("src", "/images/ganesha-outline.png");
+    expect(screen.queryByText(/bride|groom/i)).not.toBeInTheDocument();
+  });
+
   it("keeps a short curtain fade for visitors who prefer reduced motion", () => {
     vi.useFakeTimers();
     mockReducedMotion(true);
@@ -49,7 +60,7 @@ describe("Welcome screen transition", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open wedding invitation" }));
 
     expect(onOpening).toHaveBeenCalledOnce();
-    act(() => vi.advanceTimersByTime(1199));
+    act(() => vi.advanceTimersByTime(1799));
     expect(onComplete).not.toHaveBeenCalled();
 
     act(() => vi.advanceTimersByTime(1));

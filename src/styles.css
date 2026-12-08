@@ -177,7 +177,10 @@ html {
 
 body {
   margin: 0;
-  background-image: radial-gradient(color-mix(in oklab, var(--wedding-gold) 13%, transparent) 0.7px, transparent 0.8px);
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--wedding-gold) 13%, transparent) 0.7px,
+    transparent 0.8px
+  );
   background-size: 24px 24px;
 }
 
@@ -202,7 +205,11 @@ a:focus-visible {
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(ellipse at 50% 42%, color-mix(in oklab, var(--wedding-light-gold) 12%, transparent), transparent 58%),
+    radial-gradient(
+      ellipse at 50% 42%,
+      color-mix(in oklab, var(--wedding-light-gold) 12%, transparent),
+      transparent 58%
+    ),
     var(--background);
   color: var(--foreground);
   text-align: center;
@@ -289,7 +296,6 @@ a:focus-visible {
   animation: gentle-rise 650ms 220ms ease-out both;
 }
 
-.welcome-invocation,
 .welcome-auspicious,
 .welcome-invitation,
 .card-auspicious {
@@ -300,47 +306,25 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
-.welcome-invocation,
 .welcome-auspicious {
-  font-family: "Noto Serif Telugu", "Nirmala UI", "Gautami", "Noto Sans Telugu", var(--invitation-font);
-}
-
-.welcome-invocation {
-  margin: 1px 0 0;
-  animation: gentle-rise 650ms 720ms ease-out both;
+  font-family:
+    "Noto Serif Telugu", "Nirmala UI", "Gautami", "Noto Sans Telugu", var(--invitation-font);
 }
 
 .welcome-ganesha-wrap {
   position: relative;
   display: grid;
-  width: 154px;
-  height: 146px;
+  width: 164px;
+  height: 164px;
   flex: 0 0 auto;
   place-items: center;
-  isolation: isolate;
 }
 
-.welcome-mandala {
-  position: absolute;
-  z-index: -1;
-  width: 130px;
-  aspect-ratio: 1;
-  border: 1px solid color-mix(in oklab, var(--wedding-gold) 45%, transparent);
-  border-radius: 50%;
-  background:
-    repeating-conic-gradient(
-      from 0deg,
-      color-mix(in oklab, var(--wedding-gold) 38%, transparent) 0deg 1deg,
-      transparent 1deg 15deg
-    );
-  mask-image: radial-gradient(circle, transparent 0 48%, #000 49% 51%, transparent 52%);
-  animation: mandala-turn 48s linear infinite;
-}
-
-.welcome-ganesha {
-  width: 116px;
-  height: 132px;
-  color: var(--foreground);
+.welcome-ganesha-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
   animation: reveal-scale 850ms 430ms ease-out both;
 }
 
@@ -524,7 +508,7 @@ a:focus-visible {
 .welcome-screen--opening .golden-curtain {
   opacity: 1;
   visibility: visible;
-  animation-duration: 1150ms;
+  animation-duration: 1800ms;
   animation-fill-mode: both;
   animation-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1);
 }
@@ -566,7 +550,11 @@ a:focus-visible {
   z-index: -1;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 5%, color-mix(in oklab, var(--wedding-light-gold) 14%, transparent), transparent 36%),
+    radial-gradient(
+      ellipse at 50% 5%,
+      color-mix(in oklab, var(--wedding-light-gold) 14%, transparent),
+      transparent 36%
+    ),
     transparent;
   content: "";
   pointer-events: none;
@@ -649,7 +637,11 @@ a:focus-visible {
   padding: 46px 58px 34px;
   border: 1px solid var(--wedding-gold);
   background:
-    radial-gradient(ellipse at 50% 0%, color-mix(in oklab, var(--wedding-cream) 48%, transparent), transparent 48%),
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in oklab, var(--wedding-cream) 48%, transparent),
+      transparent 48%
+    ),
     var(--background);
   text-align: center;
   animation: invitation-card-enter 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -681,12 +673,6 @@ a:focus-visible {
   margin: 0 0 12px;
   color: var(--primary);
   font-size: 0.7rem;
-}
-
-.card-ganesha {
-  width: 108px;
-  height: 118px;
-  color: var(--foreground);
 }
 
 .card-overline,
@@ -741,52 +727,6 @@ a:focus-visible {
   color: var(--foreground);
   font-size: 1.04rem;
   line-height: 1.7;
-}
-
-.couple-names {
-  display: grid;
-  width: min(690px, 100%);
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 14px;
-}
-
-.person-name p {
-  margin: 3px 0 0;
-  color: var(--primary);
-  font-family: "Segoe Script", "URW Chancery L", "Brush Script MT", var(--invitation-font);
-  font-size: clamp(1.35rem, 3.1vw, 1.8rem);
-  font-style: italic;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-}
-
-.person-role {
-  color: var(--muted-foreground);
-  font-family: var(--ui-font);
-  font-size: 0.68rem;
-  text-transform: uppercase;
-}
-
-.couple-with {
-  color: var(--wedding-gold);
-  font-size: 1.05rem;
-  font-style: italic;
-}
-
-.card-couple {
-  width: min(330px, 100%);
-  height: auto;
-  margin: 10px auto 0;
-  color: var(--foreground);
-}
-
-.groom-parents {
-  margin: 4px 0 0;
-  color: var(--muted-foreground);
-  font-size: 0.84rem;
-  line-height: 1.55;
-  overflow-wrap: anywhere;
 }
 
 .continue-link {
@@ -1165,7 +1105,9 @@ a:focus-visible {
 [data-reveal-active="true"][data-reveal-visible="true"] {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 650ms ease-out, transform 650ms ease-out;
+  transition:
+    opacity 650ms ease-out,
+    transform 650ms ease-out;
 }
 
 @keyframes border-reveal {
@@ -1288,14 +1230,6 @@ a:focus-visible {
     font-size: 2.15rem;
   }
 
-  .person-name p {
-    font-size: 1.2rem;
-  }
-
-  .couple-names {
-    gap: 8px;
-  }
-
   .muhurtham-section,
   .venue-section,
   .family-section,
@@ -1325,9 +1259,9 @@ a:focus-visible {
     padding-bottom: 22px;
   }
 
-  .welcome-ganesha {
-    width: 112px;
-    height: 126px;
+  .welcome-ganesha-wrap {
+    width: 142px;
+    height: 142px;
   }
 
   .welcome-family {
@@ -1399,28 +1333,6 @@ a:focus-visible {
     font-size: 0.94rem;
   }
 
-  .couple-names {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 9px;
-  }
-
-  .person-name p {
-    font-size: 1.04rem;
-  }
-
-  .person-role {
-    font-size: 0.6rem;
-  }
-
-  .couple-with {
-    font-size: 0.95rem;
-  }
-
-  .groom-parents {
-    max-width: 290px;
-    font-size: 0.75rem;
-  }
-
   .muhurtham-frame {
     padding: 17px 13px;
   }
@@ -1464,18 +1376,9 @@ a:focus-visible {
     margin-bottom: 1px;
   }
 
-  .welcome-ganesha {
-    width: 94px;
-    height: 104px;
-  }
-
   .welcome-ganesha-wrap {
-    width: 126px;
-    height: 116px;
-  }
-
-  .welcome-mandala {
-    width: 106px;
+    width: 112px;
+    height: 112px;
   }
 
   .welcome-auspicious {
@@ -1511,21 +1414,8 @@ a:focus-visible {
   }
 
   .welcome-ganesha-wrap {
-    width: 104px;
-    height: 96px;
-  }
-
-  .welcome-ganesha {
-    width: 78px;
-    height: 88px;
-  }
-
-  .welcome-mandala {
-    width: 86px;
-  }
-
-  .welcome-invocation {
-    font-size: 0.72rem;
+    width: 92px;
+    height: 92px;
   }
 
   .welcome-auspicious {
@@ -1572,8 +1462,7 @@ a:focus-visible {
 
   .welcome-content,
   .welcome-diya,
-  .welcome-ganesha,
-  .welcome-invocation,
+  .welcome-ganesha-image,
   .welcome-auspicious span,
   .welcome-blessing,
   .welcome-family,
@@ -1588,7 +1477,6 @@ a:focus-visible {
     transform: none !important;
   }
 
-  .welcome-mandala,
   .gold-speck,
   .welcome-petal {
     animation: none;
@@ -1635,5 +1523,491 @@ a:focus-visible {
     to {
       opacity: 0;
     }
+  }
+}
+
+:root {
+  --wedding-ivory: oklch(0.991 0.009 92);
+  --wedding-cream: oklch(0.949 0.026 88);
+  --wedding-gold: oklch(0.65 0.105 77);
+  --wedding-light-gold: oklch(0.84 0.078 87);
+  --wedding-maroon: oklch(0.34 0.145 18);
+  --wedding-ink: oklch(0.235 0.02 42);
+  --border: color-mix(in oklab, var(--wedding-gold) 42%, var(--wedding-ivory));
+}
+
+body {
+  background-color: var(--wedding-maroon);
+  background-image:
+    radial-gradient(
+      circle at 50% 12%,
+      color-mix(in oklab, var(--wedding-gold) 17%, transparent) 0 1px,
+      transparent 1.5px
+    ),
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in oklab, var(--wedding-maroon) 76%, var(--wedding-ink)),
+      var(--wedding-maroon) 68%
+    );
+  background-size:
+    22px 22px,
+    100% 100%;
+}
+
+.invitation-page {
+  max-width: 1080px;
+  min-height: 100vh;
+  padding: 0 38px 62px;
+  border-right: 1px solid color-mix(in oklab, var(--wedding-light-gold) 60%, transparent);
+  border-left: 1px solid color-mix(in oklab, var(--wedding-light-gold) 60%, transparent);
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in oklab, var(--wedding-light-gold) 12%, transparent),
+      transparent 45%
+    ),
+    var(--wedding-ivory);
+}
+
+.invitation-toolbar {
+  min-height: 66px;
+  margin: 0 -38px;
+  padding: 0 38px;
+  border-bottom: 1px solid color-mix(in oklab, var(--wedding-light-gold) 35%, var(--wedding-maroon));
+  background:
+    linear-gradient(
+      110deg,
+      transparent 0 12%,
+      color-mix(in oklab, var(--wedding-gold) 10%, transparent) 12% 12.2%,
+      transparent 12.2% 87.8%,
+      color-mix(in oklab, var(--wedding-gold) 10%, transparent) 87.8% 88%,
+      transparent 88%
+    ),
+    var(--wedding-maroon);
+  color: var(--wedding-light-gold);
+}
+
+.invitation-toolbar > p,
+.invitation-toolbar .replay-button,
+.invitation-toolbar .music-toggle {
+  color: var(--wedding-light-gold);
+}
+
+.invitation-toolbar .music-toggle {
+  border-color: color-mix(in oklab, var(--wedding-light-gold) 55%, transparent);
+  background: color-mix(in oklab, var(--wedding-ivory) 7%, transparent);
+}
+
+.invitation-card-wrap {
+  max-width: 880px;
+  margin-top: 42px;
+}
+
+.invitation-card {
+  overflow: hidden;
+  padding: 48px clamp(22px, 7vw, 76px) 34px;
+  border: 1px solid var(--wedding-gold);
+  outline: 1px solid color-mix(in oklab, var(--wedding-light-gold) 76%, transparent);
+  outline-offset: 6px;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in oklab, var(--wedding-light-gold) 20%, transparent),
+      transparent 44%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--wedding-cream) 40%, var(--wedding-ivory)),
+      var(--wedding-ivory) 36% 64%,
+      color-mix(in oklab, var(--wedding-cream) 40%, var(--wedding-ivory))
+    );
+  box-shadow: 0 16px 38px color-mix(in oklab, var(--wedding-maroon) 13%, transparent);
+}
+
+.invitation-card .frame-corners {
+  inset: 12px;
+  border-color: color-mix(in oklab, var(--wedding-gold) 48%, transparent);
+}
+
+.invitation-card .frame-corners .frame-corner {
+  width: 30px;
+  height: 30px;
+  border-color: var(--wedding-gold);
+}
+
+.invitation-card-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-auspicious {
+  margin-bottom: 14px;
+  color: var(--wedding-maroon);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+}
+
+.card-crest {
+  position: relative;
+  display: grid;
+  width: 168px;
+  aspect-ratio: 1;
+  place-items: center;
+  margin-bottom: 10px;
+}
+
+.card-ganesha {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.card-overline {
+  margin: 0 0 5px;
+  color: var(--wedding-gold);
+  font-size: 0.92rem;
+}
+
+.invitation-title {
+  color: var(--wedding-maroon);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: 0.085em;
+}
+
+.elders-name {
+  margin-top: 12px;
+  color: var(--wedding-ink);
+}
+
+.invitation-card-header .ornamental-divider {
+  margin: 16px auto;
+}
+
+.invitation-message {
+  max-width: 620px;
+  margin: 2px auto 22px;
+  color: color-mix(in oklab, var(--wedding-ink) 88%, var(--wedding-maroon));
+  font-size: 1.08rem;
+  line-height: 1.85;
+}
+
+.invitation-floral-divider {
+  display: flex;
+  width: min(250px, 70%);
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 23px auto 8px;
+  color: var(--wedding-gold);
+}
+
+.invitation-floral-divider::before,
+.invitation-floral-divider::after {
+  height: 1px;
+  flex: 1;
+  background: color-mix(in oklab, var(--wedding-gold) 65%, transparent);
+  content: "";
+}
+
+.invitation-floral-divider span {
+  width: 8px;
+  height: 8px;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.invitation-floral-divider span:nth-child(2) {
+  width: 14px;
+  height: 14px;
+  border-radius: 50% 50% 0;
+  background: color-mix(in oklab, var(--wedding-light-gold) 55%, transparent);
+}
+
+.continue-link {
+  margin-top: 22px;
+  color: var(--wedding-maroon);
+  letter-spacing: 0.1em;
+}
+
+.muhurtham-section {
+  position: relative;
+  max-width: none;
+  margin: 70px -38px 0;
+  padding: 58px 24px 62px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      color-mix(in oklab, var(--wedding-gold) 18%, transparent),
+      transparent 58%
+    ),
+    var(--wedding-maroon);
+  color: var(--wedding-ivory);
+}
+
+.muhurtham-section::before,
+.muhurtham-section::after {
+  position: absolute;
+  right: 20px;
+  left: 20px;
+  height: 1px;
+  background: color-mix(in oklab, var(--wedding-light-gold) 55%, transparent);
+  content: "";
+}
+
+.muhurtham-section::before {
+  top: 13px;
+}
+
+.muhurtham-section::after {
+  bottom: 13px;
+}
+
+.muhurtham-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+.muhurtham-section .section-kicker {
+  color: var(--wedding-light-gold);
+}
+
+.muhurtham-section h2 {
+  color: var(--wedding-ivory);
+  font-size: 1.8rem;
+  letter-spacing: 0.17em;
+}
+
+.muhurtham-frame {
+  border-color: var(--wedding-light-gold);
+  outline-color: color-mix(in oklab, var(--wedding-light-gold) 56%, transparent);
+  background: color-mix(in oklab, var(--wedding-ivory) 96%, var(--wedding-cream));
+}
+
+.muhurtham-frame p {
+  color: var(--wedding-maroon);
+  font-size: 1.34rem;
+}
+
+.muhurtham-frame time {
+  color: var(--wedding-ink);
+}
+
+.muhurtham-frame > span {
+  color: var(--wedding-gold);
+  font-style: italic;
+}
+
+.countdown-wrap {
+  margin-top: 36px;
+}
+
+.countdown-wrap h3 {
+  color: var(--wedding-light-gold);
+  letter-spacing: 0.14em;
+}
+
+.countdown-unit {
+  min-height: 94px;
+  border-color: color-mix(in oklab, var(--wedding-light-gold) 60%, transparent);
+  background: color-mix(in oklab, var(--wedding-ivory) 7%, transparent);
+}
+
+.countdown-value {
+  color: var(--wedding-ivory);
+  font-size: 2.15rem;
+}
+
+.countdown-label {
+  color: var(--wedding-light-gold);
+  letter-spacing: 0.1em;
+}
+
+.wedding-day-message {
+  max-width: 500px;
+  padding: 20px;
+  border: 1px solid var(--wedding-light-gold);
+  color: var(--wedding-ivory);
+}
+
+.venue-section {
+  padding-top: 76px;
+  padding-bottom: 62px;
+}
+
+.venue-card {
+  max-width: 760px;
+  padding: 34px 26px 38px;
+  border-color: var(--wedding-gold);
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in oklab, var(--wedding-light-gold) 26%, transparent),
+      transparent 56%
+    ),
+    color-mix(in oklab, var(--wedding-cream) 63%, var(--wedding-ivory));
+}
+
+.venue-illustration-wrap {
+  width: min(250px, 72%);
+}
+
+.venue-illustration {
+  color: var(--wedding-maroon);
+}
+
+.venue-name {
+  color: var(--wedding-maroon);
+  font-size: 1.65rem;
+}
+
+.venue-location {
+  color: var(--wedding-ink);
+}
+
+.family-section {
+  padding: 62px 20px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--wedding-cream) 60%, transparent) 50%,
+    transparent
+  );
+}
+
+.family-section h2,
+.events-section h2,
+.gallery-section h2 {
+  color: var(--wedding-maroon);
+  letter-spacing: 0.11em;
+}
+
+.family-names {
+  gap: 12px 40px;
+}
+
+.family-names p {
+  color: var(--wedding-maroon);
+  font-size: 1.26rem;
+}
+
+.events-section,
+.gallery-section,
+.contact-section {
+  border-color: var(--border);
+}
+
+.event-card,
+.gallery-item {
+  border-color: var(--wedding-gold);
+  background: color-mix(in oklab, var(--wedding-cream) 40%, var(--wedding-ivory));
+}
+
+.event-card h3 {
+  color: var(--wedding-maroon);
+}
+
+.contact-section h2 {
+  color: var(--wedding-maroon);
+}
+
+.invitation-footer {
+  padding-top: 16px;
+}
+
+.invitation-footer .footer-family {
+  color: var(--wedding-maroon);
+  letter-spacing: 0.1em;
+}
+
+.golden-curtain {
+  background:
+    radial-gradient(
+      ellipse at 48% 50%,
+      color-mix(in oklab, var(--wedding-maroon) 82%, var(--wedding-gold)),
+      transparent 46%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--wedding-maroon) 88%, var(--wedding-ink)) 0 10px,
+      color-mix(in oklab, var(--wedding-gold) 28%, var(--wedding-maroon)) 10px 12px,
+      var(--wedding-maroon) 12px 26px
+    );
+  box-shadow: inset 0 0 28px color-mix(in oklab, var(--wedding-ink) 40%, transparent);
+}
+
+.welcome-screen--opening .golden-curtain--left {
+  border-right-width: 3px;
+}
+
+.welcome-screen--opening .golden-curtain--right {
+  border-left-width: 3px;
+}
+
+@media (max-width: 700px) {
+  .invitation-page {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .invitation-toolbar {
+    margin-right: -16px;
+    margin-left: -16px;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .invitation-card-wrap {
+    margin-top: 28px;
+  }
+
+  .invitation-card {
+    padding-top: 38px;
+  }
+
+  .muhurtham-section {
+    margin-right: -16px;
+    margin-left: -16px;
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .muhurtham-section h2 {
+    font-size: 1.48rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .invitation-card {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .card-auspicious {
+    gap: 2px;
+    font-size: 0.58rem;
+    letter-spacing: 0.07em;
+  }
+
+  .card-crest {
+    width: 145px;
+    aspect-ratio: 1;
+  }
+
+  .card-ganesha {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-ganesha-image {
+    animation: none;
   }
 }
